@@ -67,10 +67,11 @@ function cribColumn(ns) {
       "Given kinetic energy: γ = 1 + K/(mc²), v/c = √(1−1/γ²).",
       "Photon: λ[nm] ≈ 1240/E[eV]. Decay: t = T½ ln(N₀/N)/ln 2.",
       "Hydrogen ionization: jump from Eₙ to zero. Binding per nucleon: BE/A."] : [];
-  return `<div>${ns.map(n=>`<div class="crib-topic"><h4>${n} · ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p></div>`).join("")}${quick.length?`<div class="crib-topic"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
+  return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p></div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
 }
 function cribSide(num,cols,heading,reference) {
-  return `<div class="crib-side"><p class="tag">PHYS 152 · cumulative review · ${num} / 2</p><h3>${heading}</h3>
+  return `<div class="crib-side"><div class="crib-mast"><div><p class="tag">Field Notes / PHYS 152</p><h3>${heading}</h3></div>
+  <div class="crib-folio"><div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div><span>Sheet 0${num} / 02</span></div></div>
   <p class="crib-warning">${warning}</p><div class="crib-cols">${cols.map(cribColumn).join("")}</div>
   <div class="crib-reference"><b>At hand:</b> ${reference}</div></div>`;
 }

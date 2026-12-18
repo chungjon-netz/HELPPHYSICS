@@ -2,6 +2,8 @@
 
 ## v1.3 - 2026-12-17
 
+- Matched the crib sheet and its PDF to the Field Notes cover: cobalt title bands, a decay diagram, lime chapter numbers, and coral exam cues.
+
 - Added an Equation Atlas with separate midterm and final guides: recognition cues, rearrangements, algebraic derivations, worked problems, traps and recall checks for chapters 17–30.
 - Added a two-page cumulative US Letter crib sheet for study, available as an offline web page and PDF. Exam notes must still be the student's own handwriting.
 

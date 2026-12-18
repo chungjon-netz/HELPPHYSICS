@@ -1,20 +1,27 @@
 main>#crib{display:block}#crib .spread-title{border:0;padding-block:1.4rem}
-.crib-side{border:1px solid var(--line);padding:1.5rem;margin:1rem 0;background:white;color:#142640}
+.crib-side{border:1px solid var(--line);padding:clamp(.85rem,2vw,2rem);margin:1rem 0;background:var(--stock);color:var(--ink)}
+.crib-mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1em;background:repeating-linear-gradient(0deg,transparent 0 22px,#ffffff12 23px 24px),var(--blue);color:white}
+.crib-mast .tag{color:white;margin:0 0 .35em}.crib-mast h3{font-size:clamp(1.55rem,3.4vw,3.6rem);margin:0}
+.crib-folio{flex:none;display:grid;justify-items:end;gap:.4em;font:700 .82em/1.2 var(--code);text-transform:uppercase}
+.folio-mark{display:flex;gap:.28em}.folio-mark i{width:1.6em;aspect-ratio:1;border:1px solid var(--acid);border-radius:50%;background:var(--acid)}.folio-mark i:nth-child(2){background:linear-gradient(90deg,transparent 50%,var(--acid) 50%)}.folio-mark i:last-child{background:conic-gradient(var(--acid) 25%,transparent 25%)}
 .crib-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.crib-topic{border-top:2px solid #2443c9;padding:.45rem 0;break-inside:avoid}
+.crib-topic{border-top:1px solid var(--ink);padding:.6rem 0;break-inside:avoid}
+.chapter-chip{display:inline-block;background:var(--acid);color:var(--ink);padding:.15em .4em;vertical-align:middle;font:700 .78em/1 var(--code)}
+.crib-inverses{background:#ecf1ff;padding-inline:.6em;border-top-color:var(--blue)}
 .crib-side h4{margin:0 0 .3rem;font:700 1.1em/1.15 var(--display)}
 .crib-topic p,.crib-reference{margin:.25em 0;font-size:.95em;line-height:1.35}
-.crib-cue,.crib-warning{color:#254572}.crib-cue{border-left:2px solid #95a677;padding-left:.45em}
-.crib-reference{border-top:2px solid #172842;padding-top:.45em}
+.crib-warning{border-left:.38em solid var(--melon);padding-left:.65em;color:var(--ink);margin:.65em 0;max-width:none}
+.crib-cue{border-left:3px solid var(--melon);padding-left:.5em;color:var(--muted)}
+.crib-reference{border-top:2px solid var(--blue);padding:.5em;background:#ecf1ff}
 @media(max-width:800px){.crib-cols{grid-template-columns:1fr;gap:0}.crib-side{padding:.8rem}}
 @page{size:letter portrait;margin:.38in}
 @media print{
-  body{font:10pt/1.22 "Aptos","Segoe UI",sans-serif;color:black;background:white}
+  body{font:10pt/1.22 var(--text);color:var(--ink);background:white;print-color-adjust:exact}
   header,footer,.skip,#crib .spread-title,.crib-tools{display:none}
   main,main>#crib,#crib .spread-body,.crib-side{display:block;width:auto;min-height:0;margin:0;border:0;padding:0}
   .crib-side+.crib-side{break-before:page}.crib-cols{display:grid;grid-template-columns:1fr 1fr;gap:.18in}
-  .crib-side h3{font-size:20pt;margin:2pt 0}.crib-side .tag{font-size:8pt;margin:0}
-  .crib-warning{font-size:9pt;margin:0 0 5pt;max-width:none}.crib-topic{padding:4pt 0}
+  .crib-mast{padding:5pt 8pt}.crib-side h3{font-size:20pt;margin:2pt 0}.crib-side .tag{font-size:8pt;margin:0}
+  .crib-warning{font-size:9pt;margin:4pt 0;max-width:none}.crib-topic{padding:4pt 0}.crib-inverses{padding-inline:4pt}
   .crib-side h4{font-size:11pt;margin:0 0 2pt}.crib-topic p{font-size:9.5pt;line-height:1.18;margin:2pt 0;max-width:none}
-  .crib-reference{font-size:9pt;margin-top:3pt}.crib-side{color:black}
+  .crib-reference{font-size:9pt;margin-top:3pt}.crib-side{background:white}
 }
