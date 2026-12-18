@@ -27,11 +27,29 @@ const resources = {
   29: [[up+"9-5-band-theory-of-solids","OpenStax: Band theory","Read the band diagrams rather than the derivations."],[up+"9-7-semiconductor-devices","OpenStax: Semiconductor devices","Sketch which battery orientation narrows the depletion region."]],
   30: [["https://www.youtube.com/watch?v=lUhJL7o6_cA","Crash Course Physics #45 (10 min)","Track A and Z separately through each decay."],[os+"33-5-quarks-is-that-all-there-is","OpenStax: Quarks","Add the constituent charges of a neutron."]]
 };
+const firstWords = {
+  17:"Charge is a property that lets objects push or pull electrically. A field is a map of the force per unit positive charge at each point.",
+  18:"Voltage is an energy difference per unit charge. A capacitor is two conductors separated by an insulator; it stores separated charge.",
+  19:"Current counts how much charge passes a point each second. Resistance tells you how much voltage is needed to drive that flow.",
+  20:"A magnetic field can push a moving charge sideways. Perpendicular means at a right angle; parallel means along the same line.",
+  21:"Think of a loop as a window. Flux measures how much magnetic field passes through that window. Emf is a voltage, despite its name.",
+  22:"Alternating current changes direction repeatedly. Frequency counts cycles per second (hertz). Impedance compares voltage to current when that current alternates.",
+  23:"Wavelength is the distance between neighboring wave peaks. Frequency is how many peaks pass each second. Intensity is power arriving per unit area.",
+  24:"A ray marks the direction light travels. The normal is a line perpendicular to a surface. A focal point is where initially parallel rays meet or appear to come from.",
+  25:"A lens bends light to make an image. Its focal length sets how strongly it bends rays. Angular magnification compares how large an object looks, not its actual size.",
+  26:"A slit is a narrow opening. Waves spread after passing through it. Where peaks meet peaks they reinforce; where peaks meet troughs they can cancel.",
+  27:"An event is something happening at one place and one time. A frame is a way of assigning positions and times using rulers and clocks moving together.",
+  28:"A photon is a packet of light energy. An electron volt (eV) is a unit of energy. A work function is the minimum energy needed to free an electron from a material.",
+  29:"An atom has a nucleus with electrons around it. Electrons can have only certain energies. A band is a range of allowed energies; a gap contains no allowed states.",
+  30:"The nucleus is the center of an atom. It contains positively charged protons and uncharged neutrons. Decay is a spontaneous change of an unstable nucleus."
+};
 function chapterCard([n,title,cue,idea,law,example,trap,ref]) {
   const [question,lines,cut] = drills[n];
   const refs = [[os+ref+"-section-summary",`OpenStax College Physics 2e · Ch. ${ref}`,"Companion chapter summary."],...resources[n]];
   const unique = refs.filter(([url],i) => refs.findIndex(r=>r[0]===url)===i);
-  return `<article id="ch${n}"><p class="tag">Chapter ${n}</p><h3>${title}</h3>
+  const [group,name] = blocks.find(b=>n>=b[3] && n<=b[4]);
+  return `<article id="ch${n}"><a class="back" href="#${group}">← ${name} chapters</a><p class="tag">Chapter ${n} / Learn</p><h2>${title}</h2>
+    <div class="worked"><p class="tag">Start with the words</p><p>${firstWords[n]}</p></div>
     <p><b>${esc(cue)}</b> ${esc(idea)}</p>
     <p><b>On paper:</b> ${esc(question)}</p>
     <details><summary>Show equation lines + how to eliminate choices</summary><pre>${esc(lines)}</pre><p><b>Cross out:</b> ${esc(cut)}</p></details>
@@ -39,8 +57,9 @@ function chapterCard([n,title,cue,idea,law,example,trap,ref]) {
     <details><summary>Read, watch or experiment</summary><ul>${unique.map(([url,name,why])=>`<li><a href="${url}">${name}</a> — ${why}</li>`).join("")}</ul></details>
     <button data-chapter="${n}">Practice chapter ${n}</button></article>`;
 }
-$("groups").innerHTML = blocks.map(([id,name])=>`<a class="chip" href="#${id}">${name}</a>`).join("");
-$("guides").innerHTML = blocks.map(([id,name,label,min,max])=>`<section id="${id}"><p class="tag">${label}</p><h2>${name}</h2>${chapters.filter(([n])=>n>=min && n<=max).map(chapterCard).join("")}</section>`).join("");
+const themes = ["Modern physics", "Charge & voltage", "Circuits & magnetism", "Induction & waves", "Light & optics"];
+$("groups").innerHTML = blocks.map(([id,name,label],i)=>`<a class="row" href="#${id}"><small>${name}</small><strong>${themes[i]}</strong><span>${label} →</span></a>`).join("");
+$("guides").innerHTML = blocks.map(([id,name,label,min,max],i)=>`<section id="${id}"><a class="back" href="#cram">← All chapters</a><p class="tag">${name} · ${label}</p><h2>${themes[i]}</h2><p>Choose one chapter. Read the idea, work through the example, then try a question from memory.</p>${chapters.filter(([n])=>n>=min && n<=max).map(([n,title,cue])=>`<a class="row" href="#ch${n}"><small>CH ${n}</small><strong>${title}</strong><span>${esc(cue)} →</span></a>`).join("")}</section>`).join("") + chapters.map(chapterCard).join("");
 $("schedule").innerHTML = lectures.map(([date,ss],i)=>`<tr><td>${i+1}</td><td>${date}</td><td>${ss}</td></tr>`).join("");
 for (const [n,title] of chapters) $("mode").add(new Option(`Ch. ${n} · ${title}`,n));
 function shuffle(list) {
@@ -91,3 +110,37 @@ $("guides").onclick = e=>{
   start($("mode").value);
   location.hash = "practice";
 };
+
+$("starter-answers").onclick = e=>{
+  const value = e.target.closest("button")?.dataset.value;
+  if (!value) return;
+  const feedback = {"48":"48 million is right after 3 hours. There is still a second 3-hour interval. What is half of 48?",
+    "0":"Each interval removes half of what remains, not half of the original sample. Start with 96, halve it once, then halve that result.",
+    "24":"Exactly. Two intervals: 96 → 48 → 24 million. You halved the remainder, not the starting amount."};
+  $("starter-feedback").textContent = feedback[value];
+  $("starter-next").hidden = value!=="24";
+};
+
+// Keep chapter and exam links shareable while showing one study task at a time.
+const screens = [...document.querySelectorAll("main > section, #guides > section, #guides > article")];
+function route(moveFocus) {
+  const page = screens.find(s=>s.id===location.hash.slice(1)) || $("home");
+  screens.forEach(s=>s.hidden=s!==page);
+  const tab = ["home","lesson","try","recall"].includes(page.id) ? "home"
+    : ["tools","eliminate","sheets","course"].includes(page.id) ? "tools"
+    : page.id==="practice" ? "practice" : "cram";
+  document.querySelectorAll("nav a").forEach(a=>{
+    if (a.hash === "#"+tab) a.setAttribute("aria-current","location");
+    else a.removeAttribute("aria-current");
+  });
+  document.title = `${page.querySelector("h1,h2").textContent} | PHYS 152 Field Notes`;
+  if (moveFocus) {
+    const heading = page.querySelector("h1,h2");
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
+  window.scrollTo(0,0);
+}
+document.querySelector(".skip").onclick = e=>{e.preventDefault();$("main").focus();};
+window.addEventListener("hashchange",()=>route(true));
+route(false);
