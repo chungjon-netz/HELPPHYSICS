@@ -2,6 +2,8 @@
 
 ## v1.3 - 2026-12-17
 
+- Redrew the Margin Pencil Latin alphabet and digits using Japanese panel lettering as a visual reference. Both sheets now present equations, diagrams and applications before caution notes, using a single print size.
+
 - Added six worked-example diagrams to the notebook. The exam-note reminder appears once on the download page instead of on each notebook sheet.
 
 - Refined the notebook's pen curves and print hierarchy, and added a short application example to every chapter without adding pages.

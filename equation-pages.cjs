@@ -40,10 +40,10 @@ const cue = {
   21:"Oppose the flux CHANGE. Count turns once. Rod formula assumes perpendicular B, L and v; ideal transformer needs changing flux.",
   22:"Series RLC only. At resonance Xᴸ = Xᶜ so Z = R. Capacitor current leads voltage. Use rms consistently.",
   23:"Point-source I ∝ 1/r². First ideal polarizer halves unpolarized I; later ones use successive angle differences.",
-  24:"Real-is-positive: converging f > 0; virtual dᵢ < 0; inverted m < 0. Refraction angles from normal; TIR only high n → low n.",
-  25:"Power uses f in meters. Myopia → diverging; hyperopia → converging. Angular magnification is not image-height magnification.",
-  26:"a = slit width; d = separation. Single-slit m = 0 is bright! Reflected film, ONE phase flip: bright at 2nt = (m+½)λ₀; otherwise swap.",
-  27:"Proper time: both events at one clock. Proper length: object at rest. Subtract rest energy to get kinetic energy.",
+  24:"Converging: f > 0. Virtual: dᵢ < 0. Inverted: m < 0. Measure θ from normal; TIR needs high n → low n.",
+  25:"f in meters. Myopia: diverge; hyperopia: converge. Angular M is not height ratio.",
+  26:"a: width; d: spacing. Single-slit center is bright. Reflected film, one phase flip: bright at 2nt = (m+½)λ₀; else swap.",
+  27:"Proper time: one clock. Proper length: rest frame. K excludes rest energy.",
   28:"Below threshold → no emission, not negative K. Brighter ≠ more energy per photon. In bound atoms use level DIFFERENCES.",
   29:"One orbital holds two opposite spins. 2n² counts a whole shell. Donors → electrons; acceptors → holes; bulk can be neutral.",
   30:"Subtract background first. Nuclide A counts nucleons, not activity. Use consistent atomic/nuclear masses; divide BE by A to compare nuclei."
@@ -74,7 +74,7 @@ const applications = {
   29:"3p: three orbitals × two spins = six electrons. Not the whole n = 3 shell.",
   30:"420 → 120 counts/min; background 20: 100/400 = ¼, so two half-lives."
 };
-function cribColumn(ns,notebook) {
+function cribColumn(ns) {
   const quick = ns[0]===17 ? ["Useful inverses",
     "Inverse square: r = √(k|qQ|/F). Series C or parallel R (two elements): product / sum.",
     "Capacitor: |V| = √(2U/C). RC discharge: t = RC ln(V₀/V).",
@@ -84,14 +84,14 @@ function cribColumn(ns,notebook) {
       "Given kinetic energy: γ = 1 + K/(mc²), v/c = √(1−1/γ²).",
       "Photon: λ[nm] ≈ 1240/E[eV]. Decay: t = T½ ln(N₀/N)/ln 2.",
       "Hydrogen ionization: jump from Eₙ to zero. Binding per nucleon: BE/A."] : [];
-  const formula = v => notebook ? v.split("; ").map((part,i,parts)=>`<span class="math-piece">${esc(part)}${i+1<parts.length?";":""}</span>`).join(" ") : esc(v);
-  return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${formula(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p>${notebook?exampleSketch(n,esc(applications[n]))+sketch(n):""}</div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
+  const formula = v => v.split("; ").map((part,i,parts)=>`<span${part.length<=24?' class="math-piece"':""}>${esc(part)}${i+1<parts.length?";":""}</span>`).join(" ");
+  return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${formula(v)}</p>`).join("")}${exampleSketch(n,esc(applications[n]))}${sketch(n)}<p class="crib-cue">${esc(cue[n])}</p></div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
 }
 function cribSide(num,cols,heading,reference,notebook=false) {
   const mast = notebook ? `<div class="sheet-heading"><h3>${heading}</h3><span>PHYS 152 · ${num}/2</span></div>` : `<div class="crib-mast"><div><p class="tag">Field Notes / PHYS 152</p><h3>${heading}</h3></div>
   <div class="crib-folio"><div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div><span>Sheet 0${num} / 02</span></div></div>`;
   return `<div class="crib-side">${mast}
-  ${notebook?"":`<p class="crib-warning">${warning}</p>`}<div class="crib-cols">${cols.map(ns=>cribColumn(ns,notebook)).join("")}</div>
+  ${notebook?"":`<p class="crib-warning">${warning}</p>`}<div class="crib-cols">${cols.map(cribColumn).join("")}</div>
   <div class="crib-reference"><b>At hand:</b> ${reference}</div></div>`;
 }
 function addEquationPages(pages) {
@@ -110,7 +110,7 @@ ${id==="final"?`<p><b>The final is cumulative.</b> Start here for the newest mat
     const id = notebook?"notebook":"crib";
     pages.set(id,`<section id="crib"${notebook?' class="notebook"':''}><a class="back" href="equations.html">← Equation atlas</a><p class="tag">Study reference · US Letter</p><h2>${notebook?"The pencil notebook.":"Two-page crib sheet."}</h2>
     <div class="crib-tools"><a class="cta" href="${notebook?"phys152-notebook":"phys152-crib"}.pdf">Open the two-page PDF →</a> <a href="${notebook?"crib":"notebook"}.html">${notebook?"Prefer typeset formulas?":"See the handwritten-style edition"} →</a><p>Page 1: MT1–MT3. Page 2: MT4 and final emphasis. Use the atlas for full derivations; this sheet condenses the formulas and decision cues. ${warning}</p>
-    </div>
+    ${notebook?'<p><a href="margin-pencil.ttf" download>Download the Margin Pencil typing font</a> · <a href="https://commons.wikimedia.org/wiki/File:Wikipe-tan_manga_page1.jpg">Panel reference 1</a> · <a href="https://commons.wikimedia.org/wiki/File:Wikipe-tan_manga_page2.jpg">Panel reference 2</a> (Kasuga, CC BY-SA 3.0).</p>':""}</div>
     ${cribSide(1,[[17,18,19],[20,21,22,23]],"Fields, circuits & waves",constants+"  1 V = 1 J/C; 1 T = 1 N/(A·m); 1 Wb = 1 V·s. Prefixes: m = 10⁻³, μ = 10⁻⁶, n = 10⁻⁹. Convert areas twice: 1 cm² = 10⁻⁴ m².",notebook)}
     ${cribSide(2,[[24,25,26,27],[28,29,30]],"Optics, relativity & modern physics",modern+"  1 eV = 1.602×10⁻¹⁹ J. Small-angle θ ≈ y/L is in radians. Stop and ask: per photon or total beam? Rest, kinetic or total energy?",notebook)}</section>`);
   }

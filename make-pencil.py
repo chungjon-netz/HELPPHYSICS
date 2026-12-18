@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 FAMILY = "Margin Pencil"
 STROKES = {}
 for line in (ROOT / "pencil-strokes.txt").read_text(encoding="utf8").splitlines():
-    if not line or line.startswith("#"):
+    if not line or line.startswith("//"):
         continue
     ch, paths = line.split(maxsplit=1)
     STROKES[ch] = [[(int(p[i], 16), int(p[i+1], 16)) for i in range(0, len(p), 2)]
@@ -48,15 +48,18 @@ def ink(ch, weight, alt=False):
     paths = STROKES[base]
     xmin = min(x for path in paths for x, y in path)
     xmax = max(x for path in paths for x, y in path)
-    width = round(scale * (57*(xmax-xmin) + 121))
+    digit = base in "0123456789"
+    advance = 500 if digit else 56*(xmax-xmin) + 124
+    bearing = (advance-56*(xmax-xmin))/2 if digit else 50
+    width = round(scale * advance)
     def coord(x, y):
         # Open up lowercase counters without moving the baseline or growing ascenders.
         height = (10-y)*70
         if base.islower() and 0 <= y <= 10:
             height += 36*min(y/4,(10-y)/6)
         drift = sin(seed)*2 if base.isalpha() else 0
-        lean = (.065 + .006*sin(seed*.9))*height if base.isalpha() else 0
-        return ((57*(x-xmin) + lean + 49 + sin(y+seed))*scale,
+        lean = (.023 + .007*sin(seed*.9))*height if base.isalpha() else 0
+        return ((56*(x-xmin) + lean + bearing + sin(y+seed))*scale,
                 (height + drift + sin(.8*x+seed))*scale + rise)
     for path in paths:
         ps = [coord(x,y) for x,y in path]
@@ -73,7 +76,7 @@ def ink(ch, weight, alt=False):
             a,b = ps[max(0,i-1)],ps[min(i+1,len(ps)-1)]
             angle = atan2(b[1]-a[1],b[0]-a[0])
             t = i/(len(ps)-1)
-            radius = (24+(weight-400)*.055)*(.88+.11*sin(pi*t)+.05*abs(sin(angle)))*scale**.55
+            radius = (25+(weight-400)*.055)*(.77+.18*sin(pi*t)+.16*abs(sin(angle)))*scale**.55
             dx,dy = -sin(angle)*radius,cos(angle)*radius
             left.append((x+dx,y+dy)); right.append((x-dx,y-dy))
             angles.append(angle); radii.append(radius)
@@ -111,7 +114,7 @@ def master(path, weight):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=900,descent=-370)
     fb.setupNameTable({"familyName":FAMILY,"styleName":"Regular" if weight==400 else "Bold",
-                       "psName":"MarginPencil-"+str(weight),"version":"Version 1.3"})
+                       "psName":"MarginPencil-"+str(weight),"version":"Version 2.0"})
     fb.setupOS2(sTypoAscender=900,sTypoDescender=-370,usWinAscent=940,usWinDescent=390,
                 usWeightClass=weight)
     fb.setupPost()
