@@ -2,6 +2,8 @@
 
 ## v1.3 - 2026-12-17
 
+- Added faint square graph paper and four labeled concept sketches to the handwritten edition. Equations wrap in groups, and the revised handwriting distinguishes letters and numerals more clearly.
+
 - Simplified the notebook edition to black headings and notes on white paper, with steadier letterforms and no illustrations or decorative boxes.
 
 - Added a separate two-page pencil notebook edition with the same formulas as the typeset sheet, original margin illustrations, and a custom variable handwriting font. Both editions are available offline as HTML and PDF.

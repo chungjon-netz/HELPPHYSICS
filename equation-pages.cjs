@@ -2,6 +2,7 @@ const {blocks, themes, esc} = require("./catalog.cjs");
 const {chapters} = require("./chapters.js");
 const drills = require("./cram.js");
 const notes = require("./equations.cjs");
+const sketch = require("./notebook-sketches.cjs");
 
 const ordered = [...blocks.slice(1),blocks[0]];
 const label = id => id==="final"?"Final · newest material":blocks.find(b=>b[0]===id)[1];
@@ -57,7 +58,7 @@ function chapter(n) {
   <details><summary>Quick check: ${esc(check[0])}</summary><p>${esc(check[1])}</p></details>
   <p><a href="chapter-${n}.html">Chapter ${n}: explanations and sources</a> · <a href="practice.html?chapter=${n}">Practice chapter ${n}</a> · <a href="#main">Back to top</a></p></div>`;
 }
-function cribColumn(ns) {
+function cribColumn(ns,notebook) {
   const quick = ns[0]===17 ? ["Useful inverses",
     "Inverse square: r = √(k|qQ|/F). Series C or parallel R (two elements): product / sum.",
     "Capacitor: |V| = √(2U/C). RC discharge: t = RC ln(V₀/V).",
@@ -67,13 +68,14 @@ function cribColumn(ns) {
       "Given kinetic energy: γ = 1 + K/(mc²), v/c = √(1−1/γ²).",
       "Photon: λ[nm] ≈ 1240/E[eV]. Decay: t = T½ ln(N₀/N)/ln 2.",
       "Hydrogen ionization: jump from Eₙ to zero. Binding per nucleon: BE/A."] : [];
-  return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p></div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
+  const formula = v => notebook ? v.split("; ").map((part,i,parts)=>`<span class="math-piece">${esc(part)}${i+1<parts.length?";":""}</span>`).join(" ") : esc(v);
+  return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${formula(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p>${notebook?sketch(n):""}</div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
 }
 function cribSide(num,cols,heading,reference,notebook=false) {
   const mast = notebook ? `<h3>${heading}</h3>` : `<div class="crib-mast"><div><p class="tag">Field Notes / PHYS 152</p><h3>${heading}</h3></div>
   <div class="crib-folio"><div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div><span>Sheet 0${num} / 02</span></div></div>`;
   return `<div class="crib-side">${mast}
-  <p class="crib-warning">${warning}</p><div class="crib-cols">${cols.map(cribColumn).join("")}</div>
+  <p class="crib-warning">${warning}</p><div class="crib-cols">${cols.map(ns=>cribColumn(ns,notebook)).join("")}</div>
   <div class="crib-reference"><b>At hand:</b> ${reference}</div></div>`;
 }
 function addEquationPages(pages) {

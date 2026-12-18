@@ -50,11 +50,14 @@ def ink(ch, weight, alt=False):
     xmax = max(x for path in paths for x, y in path)
     width = round(scale * (57*(xmax-xmin) + 121))
     def coord(x, y):
-        # Keep a common baseline and pen angle; leave subtle variation in the letters only.
+        # Open up lowercase counters without moving the baseline or growing ascenders.
+        height = (10-y)*70
+        if base.islower() and 0 <= y <= 10:
+            height += 36*min(y/4,(10-y)/6)
         drift = sin(seed)*2 if base.isalpha() else 0
-        lean = (.045 + .009*sin(seed*.9))*(10-y)*70
+        lean = (.065 + .006*sin(seed*.9))*height if base.isalpha() else 0
         return ((57*(x-xmin) + lean + 49 + sin(y+seed))*scale,
-                ((10-y)*70 + drift + sin(.8*x+seed))*scale + rise)
+                (height + drift + sin(.8*x+seed))*scale + rise)
     for path in paths:
         ps = [coord(x,y) for x,y in path]
         # Round the corners asymmetrically, preserving the starts and lifts.
@@ -103,7 +106,7 @@ def master(path, weight):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=900,descent=-370)
     fb.setupNameTable({"familyName":FAMILY,"styleName":"Regular" if weight==400 else "Bold",
-                       "psName":"MarginPencil-"+str(weight),"version":"Version 1.1"})
+                       "psName":"MarginPencil-"+str(weight),"version":"Version 1.2"})
     fb.setupOS2(sTypoAscender=900,sTypoDescender=-370,usWinAscent=940,usWinDescent=390,
                 usWeightClass=weight)
     fb.setupPost()

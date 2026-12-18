@@ -1,7 +1,8 @@
 :root{--ink:black;--blue:black;--muted:black;--stock:white;--line:black;--pencil:"Margin Pencil","Segoe Print",cursive}
 body,#crib.notebook .spread-title{color:black;background:white}
 #main>#crib.notebook{border:0}
-.notebook .crib-side{font:470 1.29rem/1.3 var(--pencil);background:white;color:black;border:0;padding-inline:0}
+.notebook .crib-side{--square:5mm;font:470 1.29rem/1.3 var(--pencil);color:black;border:0;padding:var(--square);
+  background-color:white;background-image:linear-gradient(to right,#00000010 1px,transparent 1px),linear-gradient(to bottom,#00000010 1px,transparent 1px);background-size:var(--square) var(--square)}
 .notebook .crib-side h3,.notebook .crib-side h4{font-family:var(--pencil);color:black;letter-spacing:0;font-weight:680}
 .notebook .crib-side h3{font-size:1.9em;margin:0 0 .2em}
 .notebook .crib-side h4{margin:.25em 0}
@@ -10,11 +11,16 @@ body,#crib.notebook .spread-title{color:black;background:white}
 .notebook .chapter-chip{font:inherit;background:none;color:black;padding:0;vertical-align:baseline}
 .notebook .chapter-chip::after{content:"."}
 .notebook .crib-reference{margin-top:.75em}
+.notebook .math-piece{display:inline-block;max-width:100%;vertical-align:baseline}
+.notebook .crib-cue{margin-top:.3em}
+.study-sketch{display:flex;align-items:center;gap:.6em;margin:.3em 0 .15em;break-inside:avoid}
+.study-sketch svg{flex:0 0 34%;width:34%;max-width:10rem;height:auto}
+.study-sketch figcaption{margin:0;font:560 .95em/1.15 var(--pencil);letter-spacing:0}
 :focus-visible{outline-color:black}
 @media print {
-  .notebook .crib-side{font-size:11.7pt;line-height:1.18}
+  .notebook .crib-side{font-size:11.4pt;line-height:1.17;padding:3pt 4pt;min-height:10.2in;print-color-adjust:exact}
   .notebook .crib-topic{padding:3pt 0}
-  .notebook .crib-topic p{font-size:11.7pt;line-height:1.17;margin:1.8pt 0}
+  .notebook .crib-topic p{font-size:11.4pt;line-height:1.22;margin:1.6pt 0}
   .notebook .crib-side h4{font-size:14pt;margin:0 0 2pt}
   .notebook .crib-reference{font-size:11pt;line-height:1.18}
 }
