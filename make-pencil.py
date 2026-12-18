@@ -60,11 +60,12 @@ def ink(ch, weight, alt=False):
                 (height + drift + sin(.8*x+seed))*scale + rise)
     for path in paths:
         ps = [coord(x,y) for x,y in path]
-        # Round the corners asymmetrically, preserving the starts and lifts.
+        # Round pen turns more generously in handwriting than in math operators.
+        cut = .26 if base.isalnum() else .19
         for _ in range(2):
             out = [ps[0]]
             for a,b in zip(ps,ps[1:]):
-                for t in (.19,.81):
+                for t in (cut,1-cut):
                     out.append(tuple(x+t*(y-x) for x,y in zip(a,b)))
             ps = out+[ps[-1]]
         left, right, angles, radii = [], [], [], []
@@ -83,9 +84,13 @@ def ink(ch, weight, alt=False):
         outline = left+cap(-1,angles[-1]+pi/2)+right[::-1]+cap(0,angles[0]-pi/2)
         offset = -width if ch=="⃗" else 0
         pts = [(round(x+offset),round(y)) for x,y in outline]
-        pen.moveTo(pts[0])
-        for pt in pts[1:]:
-            pen.lineTo(pt)
+        if base.isalnum():
+            # Off-curve controls join at implied midpoints with continuous tangents.
+            pen.qCurveTo(*pts, None)
+        else:
+            pen.moveTo(pts[0])
+            for pt in pts[1:]:
+                pen.lineTo(pt)
         pen.closePath()
     g = pen.glyph()
     return g, (0 if ch=="⃗" else width, min(x for x,y in g.coordinates))
@@ -106,7 +111,7 @@ def master(path, weight):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=900,descent=-370)
     fb.setupNameTable({"familyName":FAMILY,"styleName":"Regular" if weight==400 else "Bold",
-                       "psName":"MarginPencil-"+str(weight),"version":"Version 1.2"})
+                       "psName":"MarginPencil-"+str(weight),"version":"Version 1.3"})
     fb.setupOS2(sTypoAscender=900,sTypoDescender=-370,usWinAscent=940,usWinDescent=390,
                 usWeightClass=weight)
     fb.setupPost()

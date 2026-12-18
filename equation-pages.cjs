@@ -58,6 +58,22 @@ function chapter(n) {
   <details><summary>Quick check: ${esc(check[0])}</summary><p>${esc(check[1])}</p></details>
   <p><a href="chapter-${n}.html">Chapter ${n}: explanations and sources</a> · <a href="practice.html?chapter=${n}">Practice chapter ${n}</a> · <a href="#main">Back to top</a></p></div>`;
 }
+const applications = {
+  17:"Double r from a point charge: field falls to ¼; potential falls to ½.",
+  18:"Double plate gap: isolated U doubles; battery connected U halves.",
+  19:"6 Ω and 3 Ω across 12 V: 2 A + 4 A = 6 A. Equivalent: 2 Ω.",
+  20:"Crossed fields, undeflected charge: v = E/B. In the next field, |q|Br gives momentum.",
+  21:"50 turns, flux per turn drops 2 mWb in 0.10 s: |ε| = 1 V.",
+  22:"R = 3 Ω, net reactance = 4 Ω: Z = 5 Ω, not 7 Ω.",
+  23:"Unpolarized → first polarizer → second at 60°: I₀/2 × ¼ = I₀/8.",
+  24:"f = +10 cm, object at 30 cm: image at +15 cm; m = −½ (real, inverted).",
+  25:"Far point 0.50 m, distant object: glasses near eye need f = −0.50 m, P = −2 D.",
+  26:"Five bright centers span 12 mm: four gaps, so Δy = 3 mm.",
+  27:"At 0.8c, γ = 5/3. Six ship minutes between ticks → ten Earth minutes.",
+  28:"400 nm gives 3.10 eV. With φ = 2.20 eV, Kmax = 0.90 eV; |Vs| = 0.90 V.",
+  29:"3p: three orbitals × two spins = six electrons. Not the whole n = 3 shell.",
+  30:"420 → 120 counts/min; background 20: 100/400 = ¼, so two half-lives."
+};
 function cribColumn(ns,notebook) {
   const quick = ns[0]===17 ? ["Useful inverses",
     "Inverse square: r = √(k|qQ|/F). Series C or parallel R (two elements): product / sum.",
@@ -69,10 +85,10 @@ function cribColumn(ns,notebook) {
       "Photon: λ[nm] ≈ 1240/E[eV]. Decay: t = T½ ln(N₀/N)/ln 2.",
       "Hydrogen ionization: jump from Eₙ to zero. Binding per nucleon: BE/A."] : [];
   const formula = v => notebook ? v.split("; ").map((part,i,parts)=>`<span class="math-piece">${esc(part)}${i+1<parts.length?";":""}</span>`).join(" ") : esc(v);
-  return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${formula(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p>${notebook?sketch(n):""}</div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
+  return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${formula(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p>${notebook?`<p class="application"><b>Apply:</b> ${esc(applications[n])}</p>${sketch(n)}`:""}</div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
 }
 function cribSide(num,cols,heading,reference,notebook=false) {
-  const mast = notebook ? `<h3>${heading}</h3>` : `<div class="crib-mast"><div><p class="tag">Field Notes / PHYS 152</p><h3>${heading}</h3></div>
+  const mast = notebook ? `<div class="sheet-heading"><h3>${heading}</h3><span>PHYS 152 · ${num}/2</span></div>` : `<div class="crib-mast"><div><p class="tag">Field Notes / PHYS 152</p><h3>${heading}</h3></div>
   <div class="crib-folio"><div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div><span>Sheet 0${num} / 02</span></div></div>`;
   return `<div class="crib-side">${mast}
   <p class="crib-warning">${warning}</p><div class="crib-cols">${cols.map(ns=>cribColumn(ns,notebook)).join("")}</div>
