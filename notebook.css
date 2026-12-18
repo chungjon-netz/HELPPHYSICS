@@ -1,0 +1,31 @@
+.notebook {
+  --pencil:"Margin Pencil","Segoe Print",cursive;
+  --graphite:#302e29; --blue-ink:#253e66; --red-ink:#884733;
+}
+.notebook .crib-side {
+  font:440 1.29rem/1.25 var(--pencil); color:var(--graphite);
+  background:repeating-linear-gradient(0deg,transparent 0 22px,#546f9311 22px 23px),#fffdf2;
+  border:1px solid #c6bda5; border-left:4px double #d1aa9c;
+}
+.notebook .crib-mast{background:none;color:var(--blue-ink);padding:.2em .4em .25em;border-bottom:3px double currentColor}
+.notebook .crib-mast h3,.notebook .crib-side h4,.notebook .tag,.notebook .chapter-chip,.notebook .crib-folio{font-family:var(--pencil);letter-spacing:0}
+.notebook .crib-mast h3{font-weight:680;transform:rotate(-.6deg);transform-origin:left}
+.notebook .crib-mast .tag{color:var(--red-ink);font-size:.86em;text-transform:none}
+.notebook .crib-folio{display:flex;align-items:center;gap:.25em;color:var(--red-ink);font-weight:560}
+.margin-drawing{width:clamp(65px,10vw,145px);height:auto}
+.notebook .crib-warning{color:var(--red-ink);border:none;padding:0}
+.notebook .crib-topic{border-top:0}.notebook .crib-topic h4{color:var(--blue-ink);font-weight:720;padding-bottom:.1em}
+.notebook .chapter-chip{background:transparent;border:1.4px solid currentColor;border-radius:49% 44% 51% 38%;transform:rotate(-4deg);font-weight:660}
+.notebook .crib-topic p{line-height:1.3}.notebook .crib-topic b,.notebook .crib-reference b{font-weight:665}
+.notebook .crib-cue{color:var(--red-ink);border:0;padding:0 0 0 .65em;background:linear-gradient(94deg,#bc7b51 2px,transparent 2px) no-repeat 0 center / 5px 85%}
+.notebook .crib-inverses,.notebook .crib-reference{border:1.5px solid var(--blue-ink);border-radius:1% 2% 1% 1% / 4% 5% 3% 5%;padding:.3em .55em;background:#fbf1c8}
+@media(max-width:600px){.notebook .crib-folio{flex-direction:column;align-items:end}.notebook .crib-mast{gap:.4em}}
+@media print {
+  #main>#crib.notebook{border:0}
+  .notebook .crib-side{font:460 11.8pt/1.16 var(--pencil);border:0;background:repeating-linear-gradient(0deg,white 0 16pt,#f1f2ed 16pt 16.4pt)}
+  .notebook .crib-mast{padding:0 0 3pt}.notebook .crib-mast h3{font-size:21pt}
+  .margin-drawing{width:64pt}.notebook .crib-folio{flex-direction:row;align-items:center}
+  .notebook .crib-topic{padding:3pt 0}.notebook .crib-side h4{font-size:14pt}
+  .notebook .crib-topic p{font-size:11.8pt;line-height:1.17;margin:1.8pt 0}
+  .notebook .crib-inverses{padding:2pt 4pt}.notebook .crib-reference{font-size:11pt;line-height:1.18}
+}

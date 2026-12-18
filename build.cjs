@@ -25,11 +25,17 @@ fill("sheets","</h2>",'</h2><p><a class="cta" href="crib.html">Open the two-page
 addEquationPages(pages);
 const legacy = Object.fromEntries([...pages.keys()].filter(id=>id!=="home").map(id=>[id,file(id)]));
 for (const [id,content] of pages) {
-  const tab = id.startsWith("equations")||id==="crib"?"equations":["home","lesson","try","recall"].includes(id)?"home":["tools","sheets","eliminate","course"].includes(id)?"tools":id==="practice"?"practice":"cram";
+  const sheet = ["crib","notebook"].includes(id);
+  const tab = id.startsWith("equations")||sheet?"equations":["home","lesson","try","recall"].includes(id)?"home":["tools","sheets","eliminate","course"].includes(id)?"tools":id==="practice"?"practice":"cram";
   let html = shell.replace(/<nav[\s\S]*?<\/nav>/,nav=>nav.replace(`href="#${tab}"`,`aria-current="${tab===id?"page":"location"}" href="#${tab}"`));
   const title = content.match(/<h[12]>(.*?)<\/h[12]>/s)[1].replace(/<br>/g," ").replace(/<[^>]+>/g,"");
   html = html.replace(/<title>.*?<\/title>/,`<title>${title} | PHYS 152</title>`);
-  if (id==="crib") html = html.replace("</head>",'<link rel="stylesheet" href="crib.css"></head>');
+  if (sheet) html = html.replace("</head>",'<link rel="stylesheet" href="crib.css"></head>');
+  if (id==="notebook") {
+    // Inline the small face so direct file:// use does not depend on local font-fetch policy.
+    const font = fs.readFileSync(path.join(__dirname,"margin-pencil.ttf")).toString("base64");
+    html = html.replace("</head>",`<style>@font-face{font-family:"Margin Pencil";src:url(data:font/ttf;base64,${font}) format("truetype");font-weight:400 740}</style><link rel="stylesheet" href="notebook.css"></head>`);
+  }
   html += id==="home"?content:content.replace(/^(<(?:section|article)[^>]+>)([\s\S]*?)<\/h2>([\s\S]*)(<\/(?:section|article)>)$/, '$1<div class="spread-title">$2</h2></div><div class="spread-body">$3</div>$4');
   html = (html+footer).replace(/href="#([\w-]+)"/g,(match,target)=>pages.has(target)?`href="${file(target)}"`:match);
   if(id==="home") html+=`<script>const old=new Map(Object.entries(${JSON.stringify(legacy)}));const destination=old.get(location.hash.slice(1));if(destination)location.replace(destination);</script>`;

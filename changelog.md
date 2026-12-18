@@ -2,6 +2,8 @@
 
 ## v1.3 - 2026-12-17
 
+- Added a separate two-page pencil notebook edition with the same formulas as the typeset sheet, original margin illustrations, and a custom variable handwriting font. Both editions are available offline as HTML and PDF.
+
 - Matched the crib sheet and its PDF to the Field Notes cover: cobalt title bands, a decay diagram, lime chapter numbers, and coral exam cues.
 
 - Added an Equation Atlas with separate midterm and final guides: recognition cues, rearrangements, algebraic derivations, worked problems, traps and recall checks for chapters 17–30.

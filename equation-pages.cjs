@@ -69,9 +69,10 @@ function cribColumn(ns) {
       "Hydrogen ionization: jump from Eₙ to zero. Binding per nucleon: BE/A."] : [];
   return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}<p class="crib-cue">${esc(cue[n])}</p></div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
 }
-function cribSide(num,cols,heading,reference) {
+function cribSide(num,cols,heading,reference,notebook=false) {
+  const drawing = notebook ? `<img class="margin-drawing" src="notebook-${num}.svg" alt="${num===1?"Pencil study of a glowing filament bulb":"Pencil study of a telescope on its tripod"}">` : '<div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div>';
   return `<div class="crib-side"><div class="crib-mast"><div><p class="tag">Field Notes / PHYS 152</p><h3>${heading}</h3></div>
-  <div class="crib-folio"><div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div><span>Sheet 0${num} / 02</span></div></div>
+  <div class="crib-folio">${drawing}<span>Sheet 0${num} / 02</span></div></div>
   <p class="crib-warning">${warning}</p><div class="crib-cols">${cols.map(cribColumn).join("")}</div>
   <div class="crib-reference"><b>At hand:</b> ${reference}</div></div>`;
 }
@@ -87,9 +88,13 @@ ${id==="final"?`<p><b>The final is cumulative.</b> Start here for the newest mat
       <details><summary>Symbols, constants and calculator setup</summary><p>${key}</p><p>${constants} ${modern}</p><p>milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹. Square the whole conversion for area. DEG for stated angles in degrees; RAD for small-angle y/L. Keep guard digits until the final line.</p></details>
       ${ns.map(chapter).join("")}<p>${scope}</p><p><a class="cta" href="crib.html">Two-page cumulative sheet →</a></p></section>`);
   }
-  pages.set("crib",`<section id="crib"><a class="back" href="equations.html">← Equation atlas</a><p class="tag">Study reference · US Letter</p><h2>Two-page crib sheet.</h2>
-    <div class="crib-tools"><a class="cta" href="phys152-crib.pdf">Open the two-page PDF →</a><p>Page 1: MT1–MT3. Page 2: MT4 and final emphasis. Use the atlas for full derivations; this sheet condenses the formulas and decision cues. ${warning}</p></div>
-    ${cribSide(1,[[17,18,19],[20,21,22,23]],"Fields, circuits & waves",constants+"  1 V = 1 J/C; 1 T = 1 N/(A·m); 1 Wb = 1 V·s. Prefixes: m = 10⁻³, μ = 10⁻⁶, n = 10⁻⁹. Convert areas twice: 1 cm² = 10⁻⁴ m².")}
-    ${cribSide(2,[[24,25,26,27],[28,29,30]],"Optics, relativity & modern physics",modern+"  1 eV = 1.602×10⁻¹⁹ J. Small-angle θ ≈ y/L is in radians. Stop and ask: per photon or total beam? Rest, kinetic or total energy?")}</section>`);
+  for (const notebook of [false,true]) {
+    const id = notebook?"notebook":"crib";
+    pages.set(id,`<section id="crib"${notebook?' class="notebook"':''}><a class="back" href="equations.html">← Equation atlas</a><p class="tag">Study reference · US Letter</p><h2>${notebook?"The pencil notebook.":"Two-page crib sheet."}</h2>
+    <div class="crib-tools"><a class="cta" href="${notebook?"phys152-notebook":"phys152-crib"}.pdf">Open the two-page PDF →</a> <a href="${notebook?"crib":"notebook"}.html">${notebook?"Prefer typeset formulas?":"See the handwritten-style edition"} →</a><p>Page 1: MT1–MT3. Page 2: MT4 and final emphasis. Use the atlas for full derivations; this sheet condenses the formulas and decision cues. ${warning}</p>
+    ${notebook?`<details><summary>About the drawings and lettering</summary><p>Margin Pencil is an original variable font drawn for this notebook. Its weight axis changes the pressure of each stroke. The margin drawings are original, too. Visual references: <a href="https://ilovedotcat.com/ja/6126">Yoriko Hoshi on drawing everyday manga panels</a> and <a href="https://lizzieharper.co.uk/2013/04/scientific-illustration-pen-and-ink-techniques/">Lizzie Harper on line weight and hatching in scientific illustration</a>.</p></details>`:""}</div>
+    ${cribSide(1,[[17,18,19],[20,21,22,23]],"Fields, circuits & waves",constants+"  1 V = 1 J/C; 1 T = 1 N/(A·m); 1 Wb = 1 V·s. Prefixes: m = 10⁻³, μ = 10⁻⁶, n = 10⁻⁹. Convert areas twice: 1 cm² = 10⁻⁴ m².",notebook)}
+    ${cribSide(2,[[24,25,26,27],[28,29,30]],"Optics, relativity & modern physics",modern+"  1 eV = 1.602×10⁻¹⁹ J. Small-angle θ ≈ y/L is in radians. Stop and ask: per photon or total beam? Rest, kinetic or total energy?",notebook)}</section>`);
+  }
 }
 module.exports = {addEquationPages,group};
