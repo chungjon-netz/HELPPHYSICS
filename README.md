@@ -4,7 +4,7 @@ An unofficial, algebra-based study companion for the UH Manoa Fall 2026 PHYS 152
 
 Open `index.html` directly for offline study. Start with the guided half-life lesson, try a new problem, and revisit the recall prompt later. The chapter library introduces the vocabulary before showing equations. Use chapter practice or the diagnostic to identify what to revisit. Practice questions are original, not instructor exam questions.
 
-The `main` branch is a static site: GitHub Pages can serve its root without a build. For a local server, run `python -m http.server 8766` here and visit `http://localhost:8766`.
+The landing page, lesson steps, chapter library, chapters, exams and tools are separate static HTML documents. GitHub Pages serves the committed output directly. Edit `pages.tmpl` for the shared shell and hand-written pages, or `chapters.js`, `cram.js` and `catalog.cjs` for chapter content. Run `node build.cjs` to regenerate the HTML. The quiz and half-life clock use `study.js`; no build or internet connection is needed to study. For a local server, run `python -m http.server 8766` here and visit `http://localhost:8766`.
 
 Inspired by the [ICS 311 Study Hub](https://chungjon-netz.github.io/ICS-311-Slop/) exam-block organization and practice tools. Use this before the exam, not during it.
 

@@ -1,5 +1,5 @@
 // One paper-sized worked calculation per chapter. Lines deliberately keep units visible.
-const drills = {
+module.exports = {
   17: ["A +2.0 μC point charge sits 3.0 m away. Field at your position?",
     "E = k|Q|/r²\n  = (9.0 × 10⁹ N·m²/C²)(2.0 × 10⁻⁶ C)/(3.0 m)²\n  = 2000 N/C, away from the charge",
     "Cross out newtons: those measure force, and no test charge was given. Cross out arrows toward the positive charge. If stuck between 2000 and 6000, check that you squared the distance."],

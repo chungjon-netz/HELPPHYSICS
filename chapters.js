@@ -1,3 +1,4 @@
+// Build-time content for the standalone HTML pages.
 // Pearson chapter numbers throughout; other books organize the material differently.
 const chapters = [
   [17, "Electric charge and electric field", "What would a tiny positive test charge feel?",
@@ -73,3 +74,5 @@ const chapters = [
 ];
 
 const lectures = `Aug 24|17.1–17.3;Aug 26|17.4;Aug 28|17.5–17.6;Aug 31|17.7;Sep 2|17.8–17.9;Sep 4|18.1;Sep 9|18.2;Sep 11|18.3–18.4;Sep 14|18.4–18.5;Sep 16|18.6–18.7;Sep 18|19.1–19.3;Sep 21|19.4–19.5;Sep 23|19.6–19.7;Sep 28|19.8–19.10;Sep 30|20.1–20.2;Oct 2|20.3–20.4;Oct 5|20.5–20.7;Oct 7|20.8–20.11;Oct 9|21.1–21.4;Oct 12|21.5–21.8;Oct 16|21.9–21.12;Oct 19|22.1–22.2;Oct 21|22.3–22.4;Oct 23|22.5;Oct 26|23.1–23.4;Oct 28|23.5–23.8;Oct 30|23.9–23.11;Nov 4|24.1–24.3;Nov 6|24.4–24.5;Nov 9|25.1–25.6;Nov 13|26.1–26.2;Nov 16|26.3;Nov 18|26.4–26.5;Nov 20|26.6–26.9;Nov 23|27.1–27.4;Nov 25|27.5–27.8;Dec 2|28.1–28.4;Dec 4|28.4–29.2;Dec 7|29.3–30.1;Dec 9|30.2–30.10`.split(";").map(s => s.split("|"));
+
+module.exports = {chapters, lectures};

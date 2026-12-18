@@ -1,5 +1,10 @@
 # PHYS 152 Field Notes
 
+## v1.2 - 2026-12-17
+
+- Split the hub into 29 standalone pages. Only practice loads the question bank; chapter notes, equations and navigation are usable without JavaScript. Old home-page hash bookmarks redirect to their new destinations when JavaScript is enabled.
+- Added a replayable half-life clock, gentle page and feedback transitions, and restrained hover/focus motion. Reduced-motion preferences preserve immediate updates without animated effects.
+
 ## v1.1 - 2026-12-17
 
 - Expanded the cover and study map edge to edge. Wide screens now show chapter titles alongside the study material and can display practice questions in columns; phones retain the single-column reading order.
