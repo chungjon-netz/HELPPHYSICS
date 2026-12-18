@@ -21,6 +21,8 @@ body,#crib.notebook .spread-title{color:black;background:white}
 .study-sketch{display:flex;align-items:center;gap:.6em;margin:.3em 0 .15em;break-inside:avoid}
 .study-sketch svg{flex:0 0 34%;width:34%;max-width:10rem;height:auto}
 .study-sketch figcaption{margin:0;font:560 .95em/1.15 var(--pencil);letter-spacing:0}
+.study-sketch text{fill:currentColor;stroke:none;font:600 13px var(--pencil)}
+.sheet-heading+.crib-cols{padding-top:.3em}
 :focus-visible{outline-color:black}
 @media(max-width:520px){.sheet-heading{align-items:flex-start}.sheet-heading h3{font-size:1.5em}.sheet-heading span{font-size:.7em}}
 @page{size:letter portrait;margin:.30in .32in}

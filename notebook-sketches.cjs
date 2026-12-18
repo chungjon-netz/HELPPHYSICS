@@ -13,8 +13,32 @@ const sketches = {
     `<g fill="currentColor">${[[10,4],[61,2],[106,1]].map(([x,count])=>Array.from({length:count},(_,i)=>[10,22].map(y=>`<circle cx="${x+i*8}" cy="${y}" r="2.2"/>`).join("")).join("")).join("")}</g>
      <path d="M40 16h13l-4-3m4 3-4 3m30-3h17l-4-3m4 3-4 3"/>`]
 };
-module.exports = function sketch(n) {
+// These sketches illustrate an existing worked example; that example doubles as its caption.
+const exampleSketches = {
+  18:["Two pairs of capacitor plates: the second gap is twice as wide.",
+    `<path d="M12 5v21m14-21v21m49-21v21m28-21v21M1 15h11m14 0h12m24 0h13m28 0h15"/>
+    <text x="15" y="38">d</text><text x="80" y="38">2d</text>`],
+  19:["A six-ohm branch and a three-ohm branch join the same two nodes.",
+    `<path d="M4 16h14V5h17m33 0h25v23H68m-33 0H18V16m75 0h14"/><path d="M35-3h33v16H35zM35 20h33v16H35z"/>
+    <text x="42" y="10">6 Ω</text><text x="42" y="33">3 Ω</text>`],
+  22:["Impedance triangle: resistance 3 along the base, net reactance 4 up, impedance 5 along the hypotenuse.",
+    `<path d="M42 26h18V2zM56 26v-4h4"/><text x="46" y="36">3</text><text x="64" y="17">4</text><text x="39" y="13">5</text>`],
+  26:["Five fringe centers separated by four equal spaces.",
+    `<path d="M13 3v15m24-15v15m24-15v15m24-15v15m24-15v15M13 22v5h96v-5"/><text x="44" y="38">12 mm</text>`],
+  28:["Photon energy is split into work function and kinetic energy.",
+    `<path d="M5 3h125v22H5zM94 3v22"/><text x="13" y="18">φ = 2.20</text><text x="98" y="18">0.90</text>`],
+  29:["Three p orbitals, each holding one spin-up and one spin-down electron.",
+    `<path d="M12 2h30v27H12zM53 2h30v27H53zM94 2h30v27H94z"/>
+    ${[20,61,102].map(x=>`<path d="M${x} 24V7l-3 4m3-4 3 4m6-4v17l-3-4m3 4 3-4"/>`).join("")}`]
+};
+function exampleSketch(n,text) {
+  const item = exampleSketches[n];
+  if (!item) return `<p class="application"><b>Apply:</b> ${text}</p>`;
+  return `<figure class="study-sketch application"><svg viewBox="0 -5 142 46" role="img" aria-label="${item[0]}" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">${item[1]}</svg><figcaption><b>Apply:</b> ${text}</figcaption></figure>`;
+}
+function sketch(n) {
   if (!sketches[n]) return "";
   const [caption, lines] = sketches[n];
   return `<figure class="study-sketch"><svg viewBox="0 -2 142 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">${lines}</svg><figcaption>${caption}</figcaption></figure>`;
-};
+}
+module.exports = {sketch,exampleSketch};

@@ -2,6 +2,8 @@
 
 ## v1.3 - 2026-12-17
 
+- Added six worked-example diagrams to the notebook. The exam-note reminder appears once on the download page instead of on each notebook sheet.
+
 - Refined the notebook's pen curves and print hierarchy, and added a short application example to every chapter without adding pages.
 
 - Added faint square graph paper and four labeled concept sketches to the handwritten edition. Equations wrap in groups, and the revised handwriting distinguishes letters and numerals more clearly.
