@@ -22,6 +22,8 @@ body,#crib.notebook .spread-title{color:black;background:white}
 .study-sketch figcaption{margin:0;font:560 .95em/1.15 var(--pencil);letter-spacing:0}
 .study-sketch text{font-family:var(--pencil)}
 .sheet-heading+.crib-cols{padding-top:.3em}
+.practice-strip{margin-top:.55em;border-top:1px solid currentColor;break-inside:avoid}
+.practice-strip p{margin:.15em 0;line-height:1.16}
 :focus-visible{outline-color:black}
 @media(max-width:520px){.sheet-heading{align-items:flex-start}.sheet-heading h3{font-size:1.5em}.sheet-heading span{font-size:.7em}}
 @page{size:letter portrait;margin:.30in .32in}

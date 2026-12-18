@@ -23,10 +23,22 @@ const exampleSketches = {
     <text x="51" y="10" text-anchor="middle">6 Ω</text><text x="51" y="33" text-anchor="middle">3 Ω</text>`],
   22:["Impedance triangle: resistance 3 along the base, net reactance 4 up, impedance 5 along the hypotenuse.",
     `<path d="M42 24h18V0zM56 24v-4h4"/><text x="46" y="40">3</text><text x="65" y="17">4</text><text x="36" y="12">5</text>`],
+  20:["Positive charge moving right: electric force points down; magnetic force points up.",
+    `<circle cx="43" cy="17" r="6"/><path d="M40 17h6m-3-3v6m7-3h32l-5-4m5 4-5 4M43 10V-2l-4 5m4-5 4 5M43 24v14l-4-5m4 5 4-5"/>
+     <text x="86" y="21">v</text><text x="51" y="8">qvB</text><text x="51" y="39">qE</text>`],
+  23:["The first polarizer axis is vertical; the second axis is rotated sixty degrees.",
+    `<rect x="10" y="0" width="31" height="34" rx="3"/><rect x="91" y="0" width="31" height="34" rx="3"/>
+     <path d="M25 3v28M47 17h36l-5-4m5 4-5 4M94 24l25-14"/>`],
+  25:["Parallel incoming rays spread after a diverging lens; dashed backward extensions meet at the far point.",
+    `<path d="M2 10h66l66-10M2 24h66l66 10M63 0q7 17 0 34h12q-7-17 0-34Z"/>
+     <path stroke-dasharray="3 3" d="M68 10 22 17l46 7"/><circle cx="22" cy="17" r="2" fill="currentColor"/>`],
   26:["Five fringe centers separated by four equal spaces.",
     `<path d="M13-3v15m24-15v15m24-15v15m24-15v15m24-15v15M13 16v5h96v-5"/><text x="61" y="38" text-anchor="middle">12 mm</text>`],
   28:["Photon energy is split into work function and kinetic energy.",
     `<path d="M5 3h125v22H5zM94 3v22"/><text x="13" y="18">φ = 2.20</text><text x="98" y="18">0.90</text>`],
+  27:["A light clock: to the rider the pulse travels vertically; viewed from Earth it travels diagonally between moving mirrors.",
+    `<path d="M12 2h26M12 32h26M25 30V5l-3 4m3-4 3 4M69 32h24M98 2h24M81 30l28-26-7 2m7-2-2 7"/>
+     <path stroke-dasharray="3 3" d="M81 2v27M82 2h15"/>`],
   29:["Three p orbitals, each holding one spin-up and one spin-down electron.",
     `<path d="M12 2h30v27H12zM53 2h30v27H53zM94 2h30v27H94z"/>
     ${[20,61,102].map(x=>`<path d="M${x} 24V7l-3 4m3-4 3 4m6-4v17l-3-4m3 4 3-4"/>`).join("")}`]

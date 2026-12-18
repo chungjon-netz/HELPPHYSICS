@@ -2,6 +2,8 @@
 
 ## v1.3 - 2026-12-17
 
+- Added diagrams for velocity selection, polarization, diverging lenses and light clocks to both sheets. The graph-paper edition now ends each page with two short practice problems and answer lines.
+
 - Redrew the Margin Pencil Latin alphabet and digits using Japanese panel lettering as a visual reference. Both sheets now present equations, diagrams and applications before caution notes, using a single print size.
 
 - Added six worked-example diagrams to the notebook. The exam-note reminder appears once on the download page instead of on each notebook sheet.

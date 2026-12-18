@@ -62,7 +62,7 @@ const applications = {
   17:"Double r from a point charge: field falls to ¼; potential falls to ½.",
   18:"Double plate gap: isolated U doubles; battery connected U halves.",
   19:"6 Ω and 3 Ω across 12 V: 2 A + 4 A = 6 A. Equivalent: 2 Ω.",
-  20:"Crossed fields, undeflected charge: v = E/B. In the next field, |q|Br gives momentum.",
+  20:"Velocity selector: E down, B into page. Straight path when qE = qvB. At 600 V/m and 0.20 T, v = 3000 m/s.",
   21:"50 turns, flux per turn drops 2 mWb in 0.10 s: |ε| = 1 V.",
   22:"R = 3 Ω, net reactance = 4 Ω: Z = 5 Ω, not 7 Ω.",
   23:"Unpolarized → first polarizer → second at 60°: I₀/2 × ¼ = I₀/8.",
@@ -88,11 +88,18 @@ function cribColumn(ns) {
   return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${formula(v)}</p>`).join("")}${exampleSketch(n,esc(applications[n]))}${sketch(n)}<p class="crib-cue">${esc(cue[n])}</p></div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
 }
 function cribSide(num,cols,heading,reference,notebook=false) {
+  const practice = num===1 ? [
+    ["Camera flash","A 120 µF capacitor is charged to 300 V. How much energy is stored?","U = ½CV² = ½(120 × 10⁻⁶)(300)² = 5.4 J."],
+    ["Power line","A line carries 10 A through 2 Ω. Double the transmission voltage at fixed delivered power. New line loss?","I halves to 5 A. Loss = I²R = 50 W, down from 200 W."]
+  ] : [
+    ["Glasses","A +2.5 D reading lens is illuminated by parallel rays. How far behind it is the focus?","f = 1/P = 0.40 m. Positive power means a real focus."],
+    ["PET tracer","A tracer has a 110 min half-life. A dose starts at 80 MBq. Activity after 330 min?","Three half-lives: 80 × (½)³ = 10 MBq, ignoring biological clearance."]
+  ];
   const mast = notebook ? `<div class="sheet-heading"><h3>${heading}</h3><span>PHYS 152 · ${num}/2</span></div>` : `<div class="crib-mast"><div><p class="tag">Field Notes / PHYS 152</p><h3>${heading}</h3></div>
   <div class="crib-folio"><div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div><span>Sheet 0${num} / 02</span></div></div>`;
   return `<div class="crib-side">${mast}
   ${notebook?"":`<p class="crib-warning">${warning}</p>`}<div class="crib-cols">${cols.map(cribColumn).join("")}</div>
-  <div class="crib-reference"><b>At hand:</b> ${reference}</div></div>`;
+  <div class="crib-reference"><b>At hand:</b> ${reference}</div>${notebook?`<div class="practice-strip"><h4>Try it · cover the answer line</h4><div class="crib-cols">${practice.map(([label,q,a])=>`<div><p><b>${esc(label)}:</b> ${esc(q)}</p><p><b>Check:</b> ${esc(a)}</p></div>`).join("")}</div></div>`:""}</div>`;
 }
 function addEquationPages(pages) {
   const menu = ordered.map(([id,,,lo,hi])=>`<a class="row" href="${link(id)}"><small>${label(id)}</small><strong>${themes[blocks.findIndex(b=>b[0]===id)]}</strong><span>Chapters ${lo}–${hi} →</span></a>`).join("");
