@@ -2,6 +2,8 @@
 
 ## v1.3 - 2026-12-17
 
+- Labeled both PDF editions, linked directly to the equation-path notebook from the typeset sheet, and versioned download links by PDF contents to avoid reusing stale browser copies.
+
 - Added a footer of linked equation sequences to both notebook pages, with a complete worked handoff for every chapter in the exam guides.
 
 - Added diagrams for velocity selection, polarization, diverging lenses and light clocks to both sheets. The graph-paper edition now ends each page with two short practice problems and answer lines.

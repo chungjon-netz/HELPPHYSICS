@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import re
+import subprocess
 
 from playwright.sync_api import sync_playwright
 
@@ -28,3 +29,4 @@ with sync_playwright() as playwright:
     if len(re.findall(rb"/Type\s*/Page\b", pdf)) != 2:
         raise RuntimeError("Expected exactly two PDF pages; check print layout.")
     (root / f"phys152-{edition}.pdf").write_bytes(pdf)
+subprocess.run(["node", str(root / "build.cjs")], check=True)

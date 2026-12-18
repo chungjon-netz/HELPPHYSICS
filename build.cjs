@@ -1,6 +1,7 @@
 // Generate real documents: only the quiz downloads the question bank.
 const fs = require("node:fs");
 const path = require("node:path");
+const {createHash} = require("node:crypto");
 const {chapters, lectures} = require("./chapters.js");
 const {blocks, themes, chapterCard, esc} = require("./catalog.cjs");
 const {addEquationPages,group} = require("./equation-pages.cjs");
@@ -38,6 +39,10 @@ for (const [id,content] of pages) {
   }
   html += id==="home"?content:content.replace(/^(<(?:section|article)[^>]+>)([\s\S]*?)<\/h2>([\s\S]*)(<\/(?:section|article)>)$/, '$1<div class="spread-title">$2</h2></div><div class="spread-body">$3</div>$4');
   html = (html+footer).replace(/href="#([\w-]+)"/g,(match,target)=>pages.has(target)?`href="${file(target)}"`:match);
+  if (sheet) html = html.replace(/href="(phys152-[\w-]+\.pdf)"/g,(_,name)=>{
+    const version = createHash("sha256").update(fs.readFileSync(path.join(__dirname,name))).digest("hex").slice(0,12);
+    return `href="${name}?v=${version}"`;
+  });
   if(id==="home") html+=`<script>const old=new Map(Object.entries(${JSON.stringify(legacy)}));const destination=old.get(location.hash.slice(1));if(destination)location.replace(destination);</script>`;
   if(id==="practice") html+='<script src="practice.js"></script>';
   if(["practice","try","lesson"].includes(id)) html+='<script src="study.js"></script>';
