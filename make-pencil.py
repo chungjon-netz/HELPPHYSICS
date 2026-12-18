@@ -48,13 +48,13 @@ def ink(ch, weight, alt=False):
     paths = STROKES[base]
     xmin = min(x for path in paths for x, y in path)
     xmax = max(x for path in paths for x, y in path)
-    width = round(scale * (56*(xmax-xmin) + 115))
+    width = round(scale * (57*(xmax-xmin) + 121))
     def coord(x, y):
-        # Small per-letter lean and baseline changes; keep math marks aligned.
-        drift = sin(seed)*9 if base.isalpha() else 0
-        lean = (.055 + .038*sin(seed*.9))*(10-y)*70
-        return ((56*(x-xmin) + lean + 45 + 4*sin(y+seed))*scale,
-                ((10-y)*70 + drift + 4*sin(.8*x+seed))*scale + rise)
+        # Keep a common baseline and pen angle; leave subtle variation in the letters only.
+        drift = sin(seed)*2 if base.isalpha() else 0
+        lean = (.045 + .009*sin(seed*.9))*(10-y)*70
+        return ((57*(x-xmin) + lean + 49 + sin(y+seed))*scale,
+                ((10-y)*70 + drift + sin(.8*x+seed))*scale + rise)
     for path in paths:
         ps = [coord(x,y) for x,y in path]
         # Round the corners asymmetrically, preserving the starts and lifts.
@@ -69,7 +69,7 @@ def ink(ch, weight, alt=False):
             a,b = ps[max(0,i-1)],ps[min(i+1,len(ps)-1)]
             angle = atan2(b[1]-a[1],b[0]-a[0])
             t = i/(len(ps)-1)
-            radius = (24+(weight-400)*.060)*(.78+.21*sin(pi*t)+.12*abs(sin(angle)))*scale**.55
+            radius = (24+(weight-400)*.055)*(.88+.11*sin(pi*t)+.05*abs(sin(angle)))*scale**.55
             dx,dy = -sin(angle)*radius,cos(angle)*radius
             left.append((x+dx,y+dy)); right.append((x-dx,y-dy))
             angles.append(angle); radii.append(radius)
@@ -103,7 +103,7 @@ def master(path, weight):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=900,descent=-370)
     fb.setupNameTable({"familyName":FAMILY,"styleName":"Regular" if weight==400 else "Bold",
-                       "psName":"MarginPencil-"+str(weight),"version":"Version 1.0"})
+                       "psName":"MarginPencil-"+str(weight),"version":"Version 1.1"})
     fb.setupOS2(sTypoAscender=900,sTypoDescender=-370,usWinAscent=940,usWinDescent=390,
                 usWeightClass=weight)
     fb.setupPost()
