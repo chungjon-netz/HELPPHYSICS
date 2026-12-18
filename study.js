@@ -123,6 +123,17 @@ $("starter-answers").onclick = e=>{
 
 // Keep chapter and exam links shareable while showing one study task at a time.
 const screens = [...document.querySelectorAll("main > section, #guides > section, #guides > article")];
+// Keep the same reading order in a wide editorial spread or a single phone column.
+for (const screen of screens.filter(s=>s.id!=="home")) {
+  const heading = screen.querySelector("h2");
+  const title = document.createElement("div"), body = document.createElement("div");
+  title.className = "spread-title";
+  body.className = "spread-body";
+  while (screen.firstChild !== heading) title.append(screen.firstChild);
+  title.append(heading);
+  while (screen.firstChild) body.append(screen.firstChild);
+  screen.append(title,body);
+}
 function route(moveFocus) {
   const page = screens.find(s=>s.id===location.hash.slice(1)) || $("home");
   screens.forEach(s=>s.hidden=s!==page);
