@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midterm 3 | PHYS 152</title>
+<link rel="stylesheet" href="field.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><span aria-hidden="true">ϟ</span> Field Notes <small>/ PHYS 152</small></a>
+<nav aria-label="Study navigation"><a href="index.html">Start here</a><a href="chapters.html">Chapters</a><a aria-current="location" href="equations.html">Equations</a><a href="practice.html">Practice</a><a href="exam-tools.html">Exam tools</a></nav></header>
+<main id="main" tabindex="-1">
+<section id="equations-mt3"><div class="spread-title"><a class="back" href="equations.html">← All equation guides</a><p class="tag">Equation atlas · Ch. 21–23</p><h2>Midterm 3</h2></div><div class="spread-body">
+
+      <p>Jump to <a href="#eq21">21 · Electromagnetic induction</a> / <a href="#eq22">22 · Alternating current</a> / <a href="#eq23">23 · Electromagnetic waves</a>.</p>
+      <details><summary>Symbols, constants and calculator setup</summary><p>Δ = final minus initial; Σ = add all terms; ⊥ perpendicular; ∥ parallel; subscript 0 usually denotes initial, rest or peak value: read the context.</p><p>k = 8.99×10⁹ N·m²/C²; ε₀ = 8.85×10⁻¹² F/m; μ₀ ≈ 4π×10⁻⁷ T·m/A; e = 1.602×10⁻¹⁹ C; c = 3.00×10⁸ m/s. h = 6.626×10⁻³⁴ J·s; ℏ = h/(2π); hc ≈ 1240 eV·nm; mₑc² = 0.511 MeV; mₑ = 9.11×10⁻³¹ kg; 1 u·c² ≈ 931.5 MeV; a₀ = 0.0529 nm.</p><p>milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹. Square the whole conversion for area. DEG for stated angles in degrees; RAD for small-angle y/L. Keep guard digits until the final line.</p></details>
+      <div class="eq-chapter" id="eq21"><p class="tag">Chapter 21</p><h3>Electromagnetic induction</h3>
+  <div class="eq-row"><h4>Flux change</h4><p class="eq-line">Φ = BA cos θ; εavg = −NΔΦ/Δt</p><p>Uniform field through a flat turn. Flux can change through B, area, or orientation. Find final flux minus initial flux before multiplying by turns. A flux per turn is not the flux linkage NΦ.</p></div><div class="eq-row"><h4>Sliding rod / generator</h4><p class="eq-line">|ε| = BLv; εpeak = NBAω; I = ε/R</p><p>BLv requires mutually perpendicular rod, v and B. Rotating coil at constant angular speed: Φ = BA cos(ωt), so voltage is largest when flux crosses zero, not when flux is largest.</p></div><div class="eq-row"><h4>Inductor and RL timing</h4><p class="eq-line">εL,avg = −LΔI/Δt; U = ½LI²; τ = L/R</p><p>L in henries. Current cannot jump in an ideal inductor driven by finite voltage. RL growth from zero: I = (ε/R)(1−e^(−tR/L)); decay I = I₀e^(−tR/L).</p></div><div class="eq-row"><h4>Coupled coils</h4><p class="eq-line">|ε₂,avg| = M|ΔI₁|/Δt; Vs/Vp = Ns/Np; Is/Ip = Np/Ns</p><p>M is mutual inductance. Transformer ratios assume ideal coupling, AC and negligible losses. Steady DC gives no sustained secondary voltage.</p></div>
+  <details><summary>More rearrangements: Magnetic storage and eddy currents</summary><pre>Air-core solenoid L ≈ μ₀N²A/length → doubling N quadruples L at fixed geometry.
+Magnetic energy density in vacuum: uB = B²/(2μ₀).
+Ideal LC: ½Qmax²/C = ½LImax² → Imax = Qmax/√(LC).
+Eddy currents circulate inside bulk conductors. Slots break their paths and reduce magnetic braking.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>Where does the energy in a sliding-rod circuit come from?</h4><pre>Rod moves at constant v on rails through B; total R.
+ε = BLv → I = BLv/R.
+Magnetic drag F = ILB → external power Fv = ILBv = Iε = I²R.
+Mechanical work becomes heat. Lenz's law gives drag, not a free acceleration.</pre></div>
+  <details><summary>Try it: A field normal to a 0.040 m² single loop increases from 0.20 to 0.50 T in 0.10 s. Average emf?</summary><pre>ΔB = 0.50 − 0.20 = 0.30 T
+ΔΦ = AΔB = 0.040 × 0.30 = 0.012 Wb
+|emf| = |ΔΦ|/Δt = 0.012/0.10 = 0.12 V</pre><p><b>Eliminate:</b> Reject 0.012: that's flux change, not volts. Using the final B rather than the change would predict emf even for an unchanging field.</p></details>
+  <details><summary>Quick check: Into-page flux is decreasing. Which direction must the induced current run?</summary><p>It tries to restore into-page flux. Viewed facing the page, clockwise current generates an into-page field. Oppose the change, not automatically the original field.</p></details>
+  <p><a href="chapter-21.html">Chapter 21: explanations and sources</a> · <a href="practice.html?chapter=21">Practice chapter 21</a> · <a href="#main">Back to top</a></p></div><div class="eq-chapter" id="eq22"><p class="tag">Chapter 22</p><h3>Alternating current</h3>
+  <div class="eq-row"><h4>Sinusoidal source</h4><p class="eq-line">f = 1/T; ω = 2πf; Vrms = Vpeak/√2; Irms = Ipeak/√2</p><p>Peak-to-peak is twice peak; convert to peak first. An AC outlet rating normally gives rms. Don't divide an already-rms quantity by √2.</p></div><div class="eq-row"><h4>Reactance and phase</h4><p class="eq-line">Xᴸ = ωL; Xᶜ = 1/(ωC); Z = √[R²+(Xᴸ−Xᶜ)²]</p><p>Series RLC only. Voltage leads current for L, lags for C. f = Xᴸ/(2πL) or 1/(2πCXᶜ). Reactances and impedance are in ohms.</p></div><div class="eq-row"><h4>Power and phase</h4><p class="eq-line">Irms = Vrms/Z; tan φ = (Xᴸ−Xᶜ)/R; Pavg = Vrms Irms cos φ = I²rms R</p><p>cos φ = R/Z in series. An ideal L or C alone stores and returns energy; average power over a cycle is zero.</p></div><div class="eq-row"><h4>Resonance / oscillations</h4><p class="eq-line">f₀ = 1/[2π√(LC)]; C = 1/[(2πf₀)²L]</p><p>At series resonance Z = R and source current is largest at fixed source voltage. In an ideal isolated LC circuit, ½CVmax² = ½LImax²; electrical and magnetic energy peak at different times.</p></div>
+  <details><summary>More rearrangements: Rebuild the phasor triangle</summary><pre>Common series current I (rms): VR = IR, VL = IXᴸ, VC = IXᶜ.
+Vsource² = VR² + (VL−VC)², not (VR+VL+VC)².
+Given powers: cos φ = Pavg/(Vrms Irms). Given Z and R: |Xᴸ−Xᶜ| = √(Z²−R²).
+The square root loses the sign: use leading/lagging information to tell capacitance from inductance.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>Derive the tuning frequency</h4><pre>At resonance the two reactances cancel: ωL = 1/(ωC).
+Multiply both sides by ωC: ω²LC = 1.
+Take the positive root: ω = 1/√LC.
+f = ω/(2π). Quadrupling C halves f, not quarters it.</pre></div>
+  <details><summary>Try it: A series circuit has R = 8 Ω, Xᴸ = 10 Ω, Xᶜ = 4 Ω. Current at 20 V rms?</summary><pre>Xnet = Xᴸ − Xᶜ = 6 Ω
+Z = √(8² + 6²) Ω = 10 Ω
+Iᵣₘₛ = Vᵣₘₛ/Z = 20/10 = 2 A</pre><p><b>Eliminate:</b> 2.5 A is the resonance value V/R; here the reactances do not cancel. Don't divide by √2 again: the supply was already given in rms.</p></details>
+  <details><summary>Quick check: Series R = 3 Ω, Xᴸ = 9 Ω and Xᶜ = 5 Ω. Is Z = 17 Ω?</summary><p>No. Net reactance is 4 Ω, in quadrature with R. Z = √(3²+4²) = 5 Ω.</p></details>
+  <p><a href="chapter-22.html">Chapter 22: explanations and sources</a> · <a href="practice.html?chapter=22">Practice chapter 22</a> · <a href="#main">Back to top</a></p></div><div class="eq-chapter" id="eq23"><p class="tag">Chapter 23</p><h3>Electromagnetic waves</h3>
+  <div class="eq-row"><h4>Travel and spectrum</h4><p class="eq-line">c = λ₀f; v = c/n = λf; λmedium = λ₀/n</p><p>Frequency stays fixed at a stationary boundary. Radio → microwave → infrared → visible → ultraviolet → X-ray → gamma: frequency increases; vacuum wavelength decreases.</p></div><div class="eq-row"><h4>Field amplitudes and intensity</h4><p class="eq-line">E₀/B₀ = c; Iavg = ½cε₀E₀²; Ipoint = P/(4πr²)</p><p>First two: sinusoidal plane wave in vacuum, peak fields. B₀ = E₀/c. Field amplitude scales as √I; for an isotropic source without losses, doubling r halves amplitude but quarters intensity.</p></div><div class="eq-row"><h4>Pressure and polarization</h4><p class="eq-line">pabs = I/c; preflect = 2I/c; Iout = Iin cos² θ</p><p>Pressure for normal incidence and complete absorption/reflection. Force = pressure × area. Unpolarized input loses half at the FIRST ideal polarizer; for subsequent ones use angle between successive axes.</p></div><div class="eq-row"><h4>Light at an interface</h4><p class="eq-line">n₁ sin θ₁ = n₂ sin θ₂; sin θcrit = n₂/n₁; tan θB = n₂/n₁</p><p>All angles from normal. Critical angle exists only for high-to-low n. Brewster incidence produces fully linearly polarized reflected light for ordinary transparent dielectrics. Dispersion: different wavelengths encounter different n. Huygens: wavefronts advance as envelopes of secondary wavelets.</p></div>
+  <details><summary>More rearrangements: Read a traveling-wave expression</summary><pre>E = E₀ sin(kx−ωt) travels in +x; k = 2π/λ, ω = 2πf (here k is wave number).
+Keeping phase constant gives x/t change = ω/k = v; vacuum c = 1/√(μ₀ε₀).
+Propagation follows E × B. Wavelength in glass λ = λ₀/n, not nλ₀.
+At a flat boundary: θreflected = θincident; apply Snell to transmitted light only.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>Why can an extra polarizer transmit more?</h4><pre>Two crossed polarizers alone: after the first, cos²90° = 0.
+Start with unpolarized I₀. Insert a 45° axis BETWEEN them.
+First: I₁ = I₀/2. Middle: I₂ = I₁ cos²45° = I₀/4.
+Last: I₃ = I₂ cos²45° = I₀/8. The middle polarizer changes the transmitted polarization.</pre></div>
+  <details><summary>Try it: Linearly polarized light at 60 W/m² hits an ideal polarizer at 30° to its axis. Transmitted intensity?</summary><pre>Iout = Iin cos² θ
+     = 60 × (√3/2)² W/m²
+     = 45 W/m²</pre><p><b>Eliminate:</b> The input is already polarized: don't halve it first. A small angle passes most light, so an answer close to zero is implausible. Use degree mode.</p></details>
+  <details><summary>Quick check: Light enters glass and its wavelength shrinks. Do individual photons now carry more energy?</summary><p>No. At a stationary boundary f is unchanged and photon energy is hf. The shorter wavelength goes with lower wave speed.</p></details>
+  <p><a href="chapter-23.html">Chapter 23: explanations and sources</a> · <a href="practice.html?chapter=23">Practice chapter 23</a> · <a href="#main">Back to top</a></p></div><p>Coverage follows Young & Adams 11e, Chapters 17–30. These are study aids, not an instructor-issued formula list or a prediction of exact exam questions.</p><p><a class="cta" href="crib.html">Two-page cumulative sheet →</a></p></div></section></main><footer>PHYS 152 · Independent study companion · Study before the exam, not during it.</footer>
+</body></html>

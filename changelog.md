@@ -1,5 +1,10 @@
 # PHYS 152 Field Notes
 
+## v1.3 - 2026-12-17
+
+- Added an Equation Atlas with separate midterm and final guides: recognition cues, rearrangements, algebraic derivations, worked problems, traps and recall checks for chapters 17–30.
+- Added a two-page cumulative US Letter crib sheet for study, available as an offline web page and PDF. Exam notes must still be the student's own handwriting.
+
 ## v1.2 - 2026-12-17
 
 - Split the hub into 29 standalone pages. Only practice loads the question bank; chapter notes, equations and navigation are usable without JavaScript. Old home-page hash bookmarks redirect to their new destinations when JavaScript is enabled.

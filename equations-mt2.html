@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midterm 2 | PHYS 152</title>
+<link rel="stylesheet" href="field.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><span aria-hidden="true">ϟ</span> Field Notes <small>/ PHYS 152</small></a>
+<nav aria-label="Study navigation"><a href="index.html">Start here</a><a href="chapters.html">Chapters</a><a aria-current="location" href="equations.html">Equations</a><a href="practice.html">Practice</a><a href="exam-tools.html">Exam tools</a></nav></header>
+<main id="main" tabindex="-1">
+<section id="equations-mt2"><div class="spread-title"><a class="back" href="equations.html">← All equation guides</a><p class="tag">Equation atlas · Ch. 19–20</p><h2>Midterm 2</h2></div><div class="spread-body">
+
+      <p>Jump to <a href="#eq19">19 · Current, resistance, and DC circuits</a> / <a href="#eq20">20 · Magnetic field and magnetic forces</a>.</p>
+      <details><summary>Symbols, constants and calculator setup</summary><p>Δ = final minus initial; Σ = add all terms; ⊥ perpendicular; ∥ parallel; subscript 0 usually denotes initial, rest or peak value: read the context.</p><p>k = 8.99×10⁹ N·m²/C²; ε₀ = 8.85×10⁻¹² F/m; μ₀ ≈ 4π×10⁻⁷ T·m/A; e = 1.602×10⁻¹⁹ C; c = 3.00×10⁸ m/s. h = 6.626×10⁻³⁴ J·s; ℏ = h/(2π); hc ≈ 1240 eV·nm; mₑc² = 0.511 MeV; mₑ = 9.11×10⁻³¹ kg; 1 u·c² ≈ 931.5 MeV; a₀ = 0.0529 nm.</p><p>milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹. Square the whole conversion for area. DEG for stated angles in degrees; RAD for small-angle y/L. Keep guard digits until the final line.</p></details>
+      <div class="eq-chapter" id="eq19"><p class="tag">Chapter 19</p><h3>Current, resistance, and DC circuits</h3>
+  <div class="eq-row"><h4>Current and wire resistance</h4><p class="eq-line">I = Δq/Δt = n|q|Avd; R = ρL/A; V = IR</p><p>Drift speed vd is not signal speed. For a round wire A = πr². At fixed length/material, double the diameter → quarter the resistance. Ohm's law with constant R assumes an ohmic element.</p></div><div class="eq-row"><h4>Power and heat</h4><p class="eq-line">P = IV = I²R = V²/R; energy = PΔt</p><p>Last two are resistor formulas. At fixed I, larger R dissipates more; at fixed V, smaller R dissipates more. For steady power, 1 kWh = 3.60 × 10⁶ J.</p></div><div class="eq-row"><h4>Series vs. parallel</h4><p class="eq-line">Series: Rₑq = ΣR; parallel: 1/Rₑq = Σ(1/R)</p><p>Two parallel: R₁R₂/(R₁+R₂). In series voltage divides in proportion to R. In parallel current divides inversely with R. A junction between elements breaks a simple series chain if another conducting branch leaves it.</p></div><div class="eq-row"><h4>Real source and loops</h4><p class="eq-line">Vterminal = ε − Ir (discharge); ΣIin = ΣIout; ΣΔVloop = 0</p><p>r is internal resistance. Across a resistor with assumed current, write −IR; across an ideal battery from − to +, write +ε. Negative solved current means reverse the guessed arrow. Voltmeter parallel/high R; ammeter series/low R.</p></div><div class="eq-row"><h4>RC timing</h4><p class="eq-line">τ = RC; discharge V/V₀ = e^(−t/τ); charge V/ε = 1−e^(−t/τ)</p><p>Initially uncharged for charging formula. t = −RC ln(V/V₀) for discharge; t = −RC ln(1−V/ε) for charging. At one τ: 37% remains or 63% accumulated, not half.</p></div>
+  <details><summary>More rearrangements: Pick the fixed quantity before comparing power</summary><pre>Fixed voltage: R = V²/P. Fixed current: R = P/I².
+For a wire, R ≈ R₀[1+α(T−T₀)] near the reference temperature at fixed geometry.
+Transmission at fixed delivered power P: I = P/V → line loss = (P/V)²Rline.
+Double transmission voltage → quarter the loss. Wet skin can lower resistance, increasing current at the same voltage.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>Recover an unknown branch instead of guessing the topology</h4><pre>A 12 V source supplies 3 A to 6 Ω in parallel with unknown R.
+Rₑq = 12/3 = 4 Ω. Parallel requires Rₑq &lt; 6 Ω: plausible.
+1/R = 1/4 − 1/6 = 1/12 Ω⁻¹ → R = 12 Ω.
+Check branches: 12/6 + 12/12 = 3 A.</pre></div>
+  <details><summary>Try it: A 9 Ω and an 18 Ω resistor share a 6 V battery. Total current?</summary><pre>I₁ = V/R₁ = 6/9 A = ⅔ A
+I₂ = V/R₂ = 6/18 A = ⅓ A
+Ibat = I₁ + I₂ = 1 A</pre><p><b>Eliminate:</b> Both branches touch both battery terminals: reject 6/(9+18), the series answer. The total must exceed the current in either branch, so ⅓ A and ⅔ A cannot be the total.</p></details>
+  <details><summary>Quick check: An identical lamp is added in parallel across an ideal battery. Does the original lamp dim?</summary><p>No. Its voltage and resistance are unchanged. Battery current rises. With substantial internal resistance the terminal voltage could fall.</p></details>
+  <p><a href="chapter-19.html">Chapter 19: explanations and sources</a> · <a href="practice.html?chapter=19">Practice chapter 19</a> · <a href="#main">Back to top</a></p></div><div class="eq-chapter" id="eq20"><p class="tag">Chapter 20</p><h3>Magnetic field and magnetic forces</h3>
+  <div class="eq-row"><h4>Magnetic force</h4><p class="eq-line">F = |q|vB sin θ; Fwire = ILB sin θ</p><p>Only the perpendicular component matters. Right-hand rule for v × B, reverse for negative q. For a wire use conventional current. F is perpendicular to velocity; a static magnetic field alone cannot change kinetic energy.</p></div><div class="eq-row"><h4>Circular arc or velocity selector</h4><p class="eq-line">r = mv⊥/(|q|B); T = 2πm/(|q|B); v = E/B (selector)</p><p>Nonrelativistic. Parallel velocity gives helix pitch v∥T. In a selector the electric and magnetic forces must be opposed, with v perpendicular to B.</p></div><div class="eq-row"><h4>Field from currents</h4><p class="eq-line">Bwire = μ₀I/(2πr); Bcenter = μ₀NI/(2R); Bsol ≈ μ₀(N/L)I</p><p>Long straight wire, center of N circular loops of radius R, or interior of long air-core solenoid, respectively. Curl fingers around current for field. Don't confuse distance from wire with wire radius.</p></div><div class="eq-row"><h4>Currents and torque</h4><p class="eq-line">F/L = μ₀I₁I₂/(2πd); τ = NIAB sin θ; μ = NIA</p><p>Long parallel wires separated by d: like-directed currents attract. Loop torque uses the angle between its normal and B, not its plane. U = −μB cos θ; aligned dipole has minimum energy.</p></div>
+  <details><summary>More rearrangements: Find mass-to-charge ratio / choose a field law</summary><pre>Select speed in crossed fields: v = Eselector/Bselector.
+In analyzer field Ba, r = mv/(|q|Ba) → m/|q| = rBa/v.
+For steady currents, Ampère's law: sum of Bparallel × path length around a closed loop = μ₀Ienclosed (vacuum).
+Circular path about long wire: B(2πr) = μ₀I. Symmetry, not just a closed path, lets B come outside the sum.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>Measure a particle's momentum from its track</h4><pre>For transverse motion, magnetic force supplies centripetal force.
+|q|vB = mv²/r → cancel v → mv = |q|Br.
+At fixed charge and B, twice the radius means twice the momentum.
+If it started at rest after voltage gain |ΔV|: ½mv² = |qΔV| → r = √(2m|qΔV|)/(|q|B).</pre></div>
+  <details><summary>Try it: A proton travels at 2.0 × 10⁵ m/s at 30° to a 0.50 T field. Force magnitude?</summary><pre>F = |q|vB sin θ
+  = (1.60 × 10⁻¹⁹ C)(2.0 × 10⁵ m/s)(0.50 T)(0.50)
+  = 8.0 × 10⁻¹⁵ N</pre><p><b>Eliminate:</b> Zero is for parallel motion; |q|vB is the maximum at 90°. At 30° the answer must be half that maximum. A negative magnitude is never right.</p></details>
+  <details><summary>Quick check: A charge travels along B. Is its magnetic force maximal because it is following a field line?</summary><p>No. sin 0 = 0. Field lines show B, not the trajectory a moving charge must follow.</p></details>
+  <p><a href="chapter-20.html">Chapter 20: explanations and sources</a> · <a href="practice.html?chapter=20">Practice chapter 20</a> · <a href="#main">Back to top</a></p></div><p>Coverage follows Young & Adams 11e, Chapters 17–30. These are study aids, not an instructor-issued formula list or a prediction of exact exam questions.</p><p><a class="cta" href="crib.html">Two-page cumulative sheet →</a></p></div></section></main><footer>PHYS 152 · Independent study companion · Study before the exam, not during it.</footer>
+</body></html>

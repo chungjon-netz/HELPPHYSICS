@@ -8,4 +8,6 @@ The landing page, lesson steps, chapter library, chapters, exams and tools are s
 
 Inspired by the [ICS 311 Study Hub](https://chungjon-netz.github.io/ICS-311-Slop/) exam-block organization and practice tools. Use this before the exam, not during it.
 
+The Equation Atlas and cumulative sheet share formula data in `equations.cjs`. After editing, run `node build.cjs` and `python render-crib.py` (Python Playwright plus local Chrome) to refresh `phys152-crib.pdf`. The sheet is a study aid, not an allowed printed exam aid.
+
 The cover and chapter index draw visual inspiration from [Awwwards' editorial collections](https://www.awwwards.com/awwwards/collections/). The starter lesson cites the IES practice guide and UNC Learning Center for its worked-example, retrieval and spaced-review sequence.

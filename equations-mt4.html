@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midterm 4 | PHYS 152</title>
+<link rel="stylesheet" href="field.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><span aria-hidden="true">ϟ</span> Field Notes <small>/ PHYS 152</small></a>
+<nav aria-label="Study navigation"><a href="index.html">Start here</a><a href="chapters.html">Chapters</a><a aria-current="location" href="equations.html">Equations</a><a href="practice.html">Practice</a><a href="exam-tools.html">Exam tools</a></nav></header>
+<main id="main" tabindex="-1">
+<section id="equations-mt4"><div class="spread-title"><a class="back" href="equations.html">← All equation guides</a><p class="tag">Equation atlas · Ch. 24–26</p><h2>Midterm 4</h2></div><div class="spread-body">
+
+      <p>Jump to <a href="#eq24">24 · Geometric optics</a> / <a href="#eq25">25 · Optical instruments</a> / <a href="#eq26">26 · Interference and diffraction</a>.</p>
+      <details><summary>Symbols, constants and calculator setup</summary><p>Δ = final minus initial; Σ = add all terms; ⊥ perpendicular; ∥ parallel; subscript 0 usually denotes initial, rest or peak value: read the context.</p><p>k = 8.99×10⁹ N·m²/C²; ε₀ = 8.85×10⁻¹² F/m; μ₀ ≈ 4π×10⁻⁷ T·m/A; e = 1.602×10⁻¹⁹ C; c = 3.00×10⁸ m/s. h = 6.626×10⁻³⁴ J·s; ℏ = h/(2π); hc ≈ 1240 eV·nm; mₑc² = 0.511 MeV; mₑ = 9.11×10⁻³¹ kg; 1 u·c² ≈ 931.5 MeV; a₀ = 0.0529 nm.</p><p>milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹. Square the whole conversion for area. DEG for stated angles in degrees; RAD for small-angle y/L. Keep guard digits until the final line.</p></details>
+      <div class="eq-chapter" id="eq24"><p class="tag">Chapter 24</p><h3>Geometric optics</h3>
+  <div class="eq-row"><h4>Ray at a boundary</h4><p class="eq-line">θreflected = θincident; n₁ sin θ₁ = n₂ sin θ₂</p><p>Angles from normal. θ₂ = sin⁻¹[(n₁/n₂)sin θ₁]. Entering higher n bends toward normal. Near normal incidence, apparent depth from air ≈ real depth/n for a flat water/glass interface.</p></div><div class="eq-row"><h4>Total internal reflection</h4><p class="eq-line">sin θcrit = n₂/n₁, only n₁ &gt; n₂</p><p>At θcrit transmitted ray grazes surface; above it, total internal reflection. An inverse-sine argument greater than one is a physical clue, not a rounding error.</p></div><div class="eq-row"><h4>Mirrors and thin lenses</h4><p class="eq-line">1/f = 1/dₒ + 1/dᵢ; dᵢ = fdₒ/(dₒ−f); m = hᵢ/hₒ = −dᵢ/dₒ</p><p>Real-is-positive: real object/image positive, converging f positive. Virtual image dᵢ &lt; 0; inverted m &lt; 0. f = dₒdᵢ/(dₒ+dᵢ); dₒ = fdᵢ/(dᵢ−f). For spherical mirrors f = R/2 with signed radius.</p></div><div class="eq-row"><h4>Lens shape / two stages</h4><p class="eq-line">1/f = (n−1)(1/R₁−1/R₂); mtotal = m₁m₂</p><p>Thin lens in air; radii positive if center of curvature is to the right for light traveling right. For two lenses separated by s, object distance for lens 2 is s−dᵢ₁. A virtual object can have negative dₒ₂.</p></div>
+  <details><summary>More rearrangements: One curved interface is not a thin lens</summary><pre>For refraction at one spherical boundary: n₁/dₒ + n₂/dᵢ = (n₂−n₁)/R.
+Solve for image distance: dᵢ = n₂ / [(n₂−n₁)/R − n₁/dₒ].
+Real distances positive; R &gt; 0 if center is on the outgoing side. For plane refraction 1/R = 0.
+For a plane MIRROR instead, dᵢ = −dₒ and m = +1. Virtual images can still be seen by an eye.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>How can a positive lens give a virtual image?</h4><pre>Real object at dₒ = f/2 in front of a converging lens.
+1/dᵢ = 1/f − 2/f = −1/f → dᵢ = −f.
+m = −(−f)/(f/2) = +2 → upright, twice as tall.
+Only backward extensions meet. No screen behind the lens can catch this image.</pre></div>
+  <details><summary>Try it: A 20 cm focal-length converging lens faces a real object 60 cm away. Where is the image?</summary><pre>1/dᵢ = 1/f − 1/dₒ
+     = 1/20 − 1/60 = 1/30 cm⁻¹
+dᵢ = +30 cm; m = −30/60 = −0.50</pre><p><b>Eliminate:</b> The object is beyond 2f, so a sketch puts the real image between f and 2f. Reject negative distances, upright images, and magnification greater than one.</p></details>
+  <details><summary>Quick check: An object is exactly one focal length from an ideal converging lens. Where do emerging rays meet?</summary><p>They are parallel in the paraxial model: 1/dᵢ = 0 corresponds to an image at infinity, not an image at zero distance.</p></details>
+  <p><a href="chapter-24.html">Chapter 24: explanations and sources</a> · <a href="practice.html?chapter=24">Practice chapter 24</a> · <a href="#main">Back to top</a></p></div><div class="eq-chapter" id="eq25"><p class="tag">Chapter 25</p><h3>Optical instruments</h3>
+  <div class="eq-row"><h4>Eye / camera focus</h4><p class="eq-line">P = 1/f (use m); thin lenses touching: Pnet = P₁+P₂</p><p>Power in diopters. The sum applies to thin lenses touching each other. For a fixed retina distance, a nearer object needs larger positive eye power (accommodation). For glasses near the eye use a virtual image at the user's far or near point.</p></div><div class="eq-row"><h4>Camera aperture</h4><p class="eq-line">f-number = f/D; exposure ∝ time/(f-number)²</p><p>At fixed scene brightness, doubling aperture diameter quadruples collected power. A smaller f-number is a larger opening. Halving exposure time halves collected energy.</p></div><div class="eq-row"><h4>Magnifier</h4><p class="eq-line">M∞ ≈ Dnear/f; Mnear ≈ 1+Dnear/f</p><p>Reference near point typically 25 cm; use same length units for f. First formula for relaxed eye/final image at infinity; second for near-point image, lens close to eye.</p></div><div class="eq-row"><h4>Microscope / telescope</h4><p class="eq-line">Mmic ≈ mobj Meyepiece; Mtel = −fobj/feye</p><p>Microscope: get objective's lateral m from distances, then use eyepiece angular magnification. Keplerian telescope focused at infinity: separation ≈ fobj + feye; minus means inverted.</p></div>
+  <details><summary>More rearrangements: Choose between linear and angular magnification</summary><pre>Relaxed telescope: |M| = fobj/feye → feye = fobj/|M|.
+Compound microscope: total M = (−dᵢ,obj/dₒ,obj)(25 cm/feye) for a relaxed eye.
+Angular size of a distant object ≈ height/distance in radians. Doubling the distance halves the angle.
+A bigger objective aperture improves light gathering and diffraction-limited resolution even at the same magnification.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>Read a glasses prescription from a far point</h4><pre>Nearsighted eye can focus no farther than 0.80 m. Bring infinity to its far point.
+Object: 1/dₒ = 0. Desired image: dᵢ = −0.80 m (virtual).
+1/f = 0 + 1/(−0.80 m) → P = −1.25 D.
+Use meters for diopters; −0.80 m was f, NOT power.</pre></div>
+  <details><summary>Try it: A relaxed eye looks through a magnifier with f = 5 cm. Approximate angular magnification?</summary><pre>Reference near point = 25 cm
+M ≈ (25 cm)/f
+  = (25 cm)/(5 cm) = 5</pre><p><b>Eliminate:</b> Reject a diopter value: this asks for a ratio, not power. The reciprocal 0.20 would make the object look smaller. The extra +1 in another formula is for a final image at the near point, not infinity.</p></details>
+  <details><summary>Quick check: Which lens corrects difficulty seeing near objects when the near point is too far away?</summary><p>A converging lens helps the eye by creating a virtual image of the close object farther away, where the eye can focus.</p></details>
+  <p><a href="chapter-25.html">Chapter 25: explanations and sources</a> · <a href="practice.html?chapter=25">Practice chapter 25</a> · <a href="#main">Back to top</a></p></div><div class="eq-chapter" id="eq26"><p class="tag">Chapter 26</p><h3>Interference and diffraction</h3>
+  <div class="eq-row"><h4>Two slits / grating</h4><p class="eq-line">Bright: d sin θ = mλ; two-slit dark: d sin θ = (m+½)λ</p><p>Coherent in-phase sources, m integer. Grating spacing d = 1/(lines per meter). Largest possible order satisfies |mλ/d| ≤ 1. Screen y = L tan θ; near center Δy ≈ λL/d.</p></div><div class="eq-row"><h4>One slit / resolution</h4><p class="eq-line">Single-slit dark: a sin θ = mλ (m ≠ 0); θmin ≈ 1.22λ/D</p><p>Central single-slit maximum width ≈ 2λL/a at small angles. Circular aperture diameter D; Rayleigh angle is in radians. Minimum separation at range L ≈ Lθmin.</p></div><div class="eq-row"><h4>Thin-film reflection</h4><p class="eq-line">Optical path difference ≈ 2nt (normal incidence)</p><p>A lower-to-higher-index reflection flips phase by π. With ONE relative flip, reflected bright: 2nt = (m+½)λ₀; dark: 2nt = mλ₀. With zero or two flips, swap conditions. Use vacuum wavelength with 2nt.</p></div><div class="eq-row"><h4>Interferometer / crystals</h4><p class="eq-line">Mirror shift: N fringes = 2Δx/λ; Bragg: 2d sin θ = mλ</p><p>Out-and-back path gives factor two. For Bragg reflection θ is measured from crystal planes, not the normal. Don't import a single-slit condition just because d appears.</p></div>
+  <details><summary>More rearrangements: Separate fringe location from brightness</summary><pre>Path phase difference Δφ = 2πΔr/λ for in-phase sources.
+Two equally intense coherent waves: I = 4Ione cos²(Δφ/2).
+Δr = λ/2 → Δφ = π → I = 0; Δr = λ → I = 4Ione locally, not twice everywhere.
+Holography records interference with a coherent reference wave; reconstruction reproduces wavefront information, not just a flat brightness map.</pre></details>
+  <div class="worked"><p class="tag">Derive it · no calculus</p><h4>Find slit spacing from a screen measurement</h4><pre>Near center, sin θ ≈ tan θ ≈ y/L (radians).
+Two-slit bright: d(yₘ/L) ≈ mλ → yₘ ≈ mλL/d.
+Subtract adjacent bright positions: Δy ≈ λL/d → d ≈ λL/Δy.
+Example: λ = 600 nm, L = 2 m, Δy = 3 mm → d ≈ 0.40 mm.</pre></div>
+  <details><summary>Try it: A double slit has spacing 0.20 mm. Light of 600 nm shines on a screen 1.0 m away. Bright-fringe spacing near center?</summary><pre>λ = 6.0 × 10⁻⁷ m; d = 2.0 × 10⁻⁴ m
+Δy ≈ λL/d
+   = (6.0 × 10⁻⁷)(1.0)/(2.0 × 10⁻⁴) m
+   = 3.0 × 10⁻³ m = 3.0 mm</pre><p><b>Eliminate:</b> A wavelength-sized answer forgets that the screen is far away compared with slit spacing. An answer in radians is an angle: multiply by screen distance for spacing.</p></details>
+  <details><summary>Quick check: Five bright fringes span 12 mm from the first center to the fifth. Is spacing 12/5 mm?</summary><p>No. Five centers enclose four intervals, so spacing is 12/4 = 3 mm.</p></details>
+  <p><a href="chapter-26.html">Chapter 26: explanations and sources</a> · <a href="practice.html?chapter=26">Practice chapter 26</a> · <a href="#main">Back to top</a></p></div><p>Coverage follows Young & Adams 11e, Chapters 17–30. These are study aids, not an instructor-issued formula list or a prediction of exact exam questions.</p><p><a class="cta" href="crib.html">Two-page cumulative sheet →</a></p></div></section></main><footer>PHYS 152 · Independent study companion · Study before the exam, not during it.</footer>
+</body></html>
