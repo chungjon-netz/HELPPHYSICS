@@ -2,6 +2,7 @@ const {blocks, themes, esc} = require("./catalog.cjs");
 const {chapters} = require("./chapters.js");
 const drills = require("./cram.js");
 const notes = require("./equations.cjs");
+const paths = require("./solve-paths.cjs");
 const {sketch,exampleSketch} = require("./notebook-sketches.cjs");
 
 const ordered = [...blocks.slice(1),blocks[0]];
@@ -49,8 +50,10 @@ const cue = {
   30:"Subtract background first. Nuclide A counts nucleons, not activity. Use consistent atomic/nuclear masses; divide BE by A to compare nuclei."
 };
 function chapter(n) {
+  const [route,prompt,...steps] = paths[n];
   const {rows,bridge,check} = notes[n], [question,lines,cut] = drills[n];
   return `<div class="eq-chapter" id="eq${n}"><p class="tag">Chapter ${n}</p><h3>${title(n)}</h3>
+  <div class="worked" id="path${n}"><h4>Which equation comes next?</h4><p>${esc(route)}</p><p>${esc(prompt)}</p><ol>${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
   ${rows.map(([name,line,help])=>`<div class="eq-row"><h4>${esc(name)}</h4><p class="eq-line">${esc(line)}</p><p>${esc(help)}</p></div>`).join("")}
   <details><summary>More rearrangements: ${esc(desk[n][0])}</summary><pre>${esc(desk[n][1])}</pre></details>
   <div class="worked"><p class="tag">Derive it · no calculus</p><h4>${esc(bridge[0])}</h4><pre>${esc(bridge[1])}</pre></div>
@@ -88,6 +91,7 @@ function cribColumn(ns) {
   return `<div>${ns.map(n=>`<div class="crib-topic"><h4><span class="chapter-chip">${n}</span> ${title(n)}</h4>${notes[n].rows.map(([k,v])=>`<p><b>${esc(k)}:</b> ${formula(v)}</p>`).join("")}${exampleSketch(n,esc(applications[n]))}${sketch(n)}<p class="crib-cue">${esc(cue[n])}</p></div>`).join("")}${quick.length?`<div class="crib-topic crib-inverses"><h4>${quick[0]}</h4>${quick.slice(1).map(s=>`<p>${s}</p>`).join("")}</div>`:""}</div>`;
 }
 function cribSide(num,cols,heading,reference,notebook=false) {
+  const routes = `<div class="practice-strip solve-strip"><h4>Equation paths · use the result of each step in the next</h4><div class="crib-cols">${cols.map(ns=>`<div>${ns.map(n=>`<p><a href="${link(group(n))}#path${n}">${n}.</a> ${esc(paths[n][0])}</p>`).join("")}</div>`).join("")}</div></div>`;
   const practice = num===1 ? [
     ["Camera flash","A 120 µF capacitor is charged to 300 V. How much energy is stored?","U = ½CV² = ½(120 × 10⁻⁶)(300)² = 5.4 J."],
     ["Power line","A line carries 10 A through 2 Ω. Double the transmission voltage at fixed delivered power. New line loss?","I halves to 5 A. Loss = I²R = 50 W, down from 200 W."]
@@ -99,7 +103,7 @@ function cribSide(num,cols,heading,reference,notebook=false) {
   <div class="crib-folio"><div class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></div><span>Sheet 0${num} / 02</span></div></div>`;
   return `<div class="crib-side">${mast}
   ${notebook?"":`<p class="crib-warning">${warning}</p>`}<div class="crib-cols">${cols.map(cribColumn).join("")}</div>
-  <div class="crib-reference"><b>At hand:</b> ${reference}</div>${notebook?`<div class="practice-strip"><h4>Try it · cover the answer line</h4><div class="crib-cols">${practice.map(([label,q,a])=>`<div><p><b>${esc(label)}:</b> ${esc(q)}</p><p><b>Check:</b> ${esc(a)}</p></div>`).join("")}</div></div>`:""}</div>`;
+  <div class="crib-reference"><b>At hand:</b> ${reference}</div>${notebook?`<div class="practice-strip"><h4>Try it · cover the answer line</h4><div class="crib-cols">${practice.map(([label,q,a])=>`<div><p><b>${esc(label)}:</b> ${esc(q)}</p><p><b>Check:</b> ${esc(a)}</p></div>`).join("")}</div></div>${routes}`:""}</div>`;
 }
 function addEquationPages(pages) {
   const menu = ordered.map(([id,,,lo,hi])=>`<a class="row" href="${link(id)}"><small>${label(id)}</small><strong>${themes[blocks.findIndex(b=>b[0]===id)]}</strong><span>Chapters ${lo}–${hi} →</span></a>`).join("");

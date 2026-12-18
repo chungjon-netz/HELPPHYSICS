@@ -19,6 +19,11 @@ with sync_playwright() as playwright:
     if edition == "notebook" and not page.evaluate(
             'Array.from(document.fonts).some(f=>f.family.includes("Margin Pencil") && f.status==="loaded")'):
         raise RuntimeError("Notebook lettering did not load.")
+    # PDF annotations must not point to the build machine's file:// URLs.
+    if edition == "notebook":
+        page.locator(".solve-strip a").evaluate_all(
+            "links => links.forEach(a => a.href = new URL(a.getAttribute('href'), "
+            "'https://chungjon-netz.github.io/HELPPHYSICS/').href)")
     pdf = page.pdf(prefer_css_page_size=True, print_background=True)
     if len(re.findall(rb"/Type\s*/Page\b", pdf)) != 2:
         raise RuntimeError("Expected exactly two PDF pages; check print layout.")
